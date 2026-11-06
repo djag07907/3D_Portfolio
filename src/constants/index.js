@@ -403,7 +403,7 @@ const projects = [
       },
     ],
     image: vaeltryx,
-    source_code_link: "",
+    source_code_link: "https://vaeltryx.vercel.app/#/portal",
   },
   {
     name: "BUSCASA",
@@ -509,7 +509,7 @@ const projects = [
       },
     ],
     image: pecunia,
-    source_code_link: "",
+    source_code_link: "https://pecunia.danielalvarez-dev.com/",
   },
   {
     name: "CODENAME: MUSHU-23",
@@ -615,7 +615,7 @@ const projects = [
       },
     ],
     image: powerboard,
-    source_code_link: "",
+    source_code_link: "https://sonofalvasolutions.com/",
   },
 
   // NEXT.JS PROJECTS
@@ -654,7 +654,7 @@ const projects = [
       },
     ],
     image: vaeltryx_lp,
-    source_code_link: "",
+    source_code_link: "https://vaeltryx.danielalvarez-dev.com/",
   },
   {
     name: "Nova Aetherium",
@@ -846,7 +846,7 @@ const projects = [
       },
     ],
     image: masari,
-    source_code_link: "https://www.masari-app.com",
+    source_code_link: "https://www.masari-app.com/",
   },
 
   // REACT.JS PROJECTS
