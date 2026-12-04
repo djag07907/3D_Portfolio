@@ -1,4 +1,4 @@
 User-agent: *
-Disallow:
+Allow: /
 
-Sitemap: https://www.danielalvarez-dev.com/sitemap.xml
+Sitemap: https://danielalvarez-dev.com/sitemap.xml

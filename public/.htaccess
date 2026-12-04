@@ -1,0 +1,12 @@
+Options -MultiViews
+RewriteEngine On
+
+# Canonical host: www -> non-www
+RewriteCond %{HTTP_HOST} ^www\.danielalvarez-dev\.com$ [NC]
+RewriteRule ^(.*)$ https://danielalvarez-dev.com/$1 [R=301,L]
+
+# SPA fallback (let real files/dirs through)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ /index.html [L]
