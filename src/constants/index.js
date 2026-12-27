@@ -29,6 +29,8 @@ import {
   // threejs,
   flutter,
   firebase,
+  supabase,
+  strapi,
   illustrator,
   photoshop,
   angular,
@@ -123,11 +125,6 @@ const services = [
 
 const technologies = [
   {
-    name: "HTML+CSS+JS",
-    icon: htmlcssjs,
-    detail: "Expert",
-  },
-  {
     name: "React.js",
     icon: reactjs,
     detail: "Expert",
@@ -161,6 +158,16 @@ const technologies = [
     name: "Firebase",
     icon: firebase,
     detail: "Expert",
+  },
+  {
+    name: "Supabase",
+    icon: supabase,
+    detail: "Expert",
+  },
+  {
+    name: "Strapi",
+    icon: strapi,
+    detail: "Advanced",
   },
 
   // {

@@ -6,34 +6,36 @@ import close from "./close.svg";
 
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
-import figma from "./tech/figma.png";
+import figma from "./tech/figma.svg";
 import git from "./tech/git.png";
 import htmlcssjs from "./tech/htmlcssjs.png";
-import angular from "./tech/angular.png";
+import angular from "./tech/angular.svg";
 import html from "./tech/html.png";
 import javascript from "./tech/javascript.png";
 import mongodb from "./tech/mongodb.png";
-import nodejs from "./tech/nodejs.png";
-import reactjs from "./tech/reactjs.png";
-import nestjs from "./tech/nestjs.png";
-import nextjs from "./tech/nextjs.png";
+import nodejs from "./tech/nodejs.svg";
+import reactjs from "./tech/reactjs.svg";
+import nestjs from "./tech/nestjs.svg";
+import nextjs from "./tech/nextjs.svg";
 import link from "./linkIcon.png";
-import firebase from "./tech/firebase.png";
+import firebase from "./tech/firebase.svg";
+import supabase from "./tech/supabase.svg";
+import strapi from "./tech/strapi.svg";
 // import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
-import typescript from "./tech/typescript.png";
+import typescript from "./tech/typescript.svg";
 // import threejs from "./tech/threejs.svg";
-import flutter from "./tech/flutter.png";
+import flutter from "./tech/flutter.svg";
 import illustrator from "./tech/illustrator.png";
 import photoshop from "./tech/photoshop.png";
-import kotlin from "./tech/kotlin.png";
+import kotlin from "./tech/kotlin.svg";
 import mysql from "./tech/mysql.png";
-import postgresql from "./tech/postgre.png";
+import postgresql from "./tech/postgre.svg";
 import powerbi from "./tech/powerbi.png";
-import reactnative from "./tech/react-native.png";
+import reactnative from "./tech/reactjs.svg";
 import vue from "./tech/vuejs.png";
-import csharp from "./tech/csharp.png";
-import wordpress from "./tech/wordpress.png";
+import csharp from "./tech/csharp.svg";
+import wordpress from "./tech/wordpress.svg";
 import bootstrap from "./tech/bootstrap.png";
 import django from "./tech/django.png";
 import python from "./tech/python.png";
@@ -129,6 +131,8 @@ export {
   masari,
   soasm,
   firebase,
+  supabase,
+  strapi,
   developing,
   mindmap,
   link,

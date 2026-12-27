@@ -10,7 +10,6 @@ const categories = [
     title: "Frontend & Mobile",
     subtitle: "Interfaces, cross-platform apps & interactive experiences",
     match: [
-      "HTML+CSS+JS",
       "React.js",
       "TypeScript",
       "Next.js",
@@ -23,7 +22,15 @@ const categories = [
   {
     title: "Backend & Data",
     subtitle: "APIs, databases, real-time sync & scalable services",
-    match: ["Node.js", "Nest.js", "Firebase", "C#", "PostgreSQL"],
+    match: [
+      "Node.js",
+      "Nest.js",
+      "Firebase",
+      "Supabase",
+      "Strapi",
+      "C#",
+      "PostgreSQL",
+    ],
   },
   {
     title: "Design & Platforms",
@@ -112,7 +119,7 @@ const Tech = () => {
                     key={tech.name}
                     className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-primary/80 border border-white/[0.07] hover:border-gengar-soft/40 transition-colors"
                   >
-                    <div className="w-6 h-6 rounded-md bg-white/95 p-0.5 flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-md bg-white/[0.04] p-1 flex items-center justify-center shrink-0">
                       <img
                         src={tech.icon}
                         alt={tech.name}
@@ -129,7 +136,7 @@ const Tech = () => {
               <ul className="mt-5 flex flex-col gap-3">
                 {group.items.map((tech) => (
                   <li key={tech.name} className="flex items-center gap-2.5 py-0.5">
-                    <div className="w-6 h-6 rounded-md bg-white/95 p-0.5 flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-md bg-white/[0.04] p-1 flex items-center justify-center shrink-0">
                       <img
                         src={tech.icon}
                         alt={tech.name}
