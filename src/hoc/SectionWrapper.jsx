@@ -1,31 +1,23 @@
-// <!-- -----------------------------------------------------------------
-// @copyright    (C) 2023 SoAS
-// @file         SectionWrapper.jsx
-// @author       Daniel Alvarez <josamogax@gmail.com>
-// @brief        Higher Order Component for cards.
-// @details
-// ------------------------------------------------------------------ -->
-
-import React from "react";
 import { motion } from "framer-motion";
 import { styles } from "../style";
-import { staggerContainer } from "../utils/motion";
 
-const SectionWrapper = (Component, idName) =>
+const SectionWrapper = (Component, idName, bgClass = "bg-primary") =>
   function HOC() {
     return (
-      <motion.section
-        variants={staggerContainer(0.1, 0.1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-        className={`${styles.padding} max-w-7xl mx-auto relative z-0`}
-      >
-        <span className="hash-span" id={idName}>
-          &nbsp;
-        </span>
-        <Component />
-      </motion.section>
+      <section className={`${bgClass} border-t border-white/[0.06] relative z-0`}>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.06 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className={`${styles.padding} max-w-6xl mx-auto`}
+        >
+          <span className="hash-span" id={idName}>
+            &nbsp;
+          </span>
+          <Component />
+        </motion.div>
+      </section>
     );
   };
 

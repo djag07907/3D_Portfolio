@@ -1,41 +1,45 @@
-// <!-- -----------------------------------------------------------------
-// @copyright    (C) 2023 SoAS
-// @file         Contact.jsx
-// @author       Daniel Alvarez <josamogax@gmail.com>
-// @brief        Component to display the contact me section.
-// @details
-// ------------------------------------------------------------------ -->
-
-import { useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Check, Send, X } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "./SocialIcons";
 import { styles } from "../style";
-import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
 
-// template_oulsx7x
-// service_t2jt0hb
-// RDHig-TwdMFXcUQev
+const GITHUB_URL = "https://github.com/djag07907";
+const LINKEDIN_URL = "https://www.linkedin.com/in/djag-dev";
 
-// Base contact form internal structure
 const Contact = () => {
   const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  // Contact form post send load
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [validationErrors, setValidationErrors] = useState({});
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
 
+  const anyModalOpen = showSuccessModal || showErrorModal;
+
+  useEffect(() => {
+    if (!anyModalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setShowSuccessModal(false);
+        setShowErrorModal(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [anyModalOpen]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     setForm({ ...form, [name]: value });
     setValidationErrors({ ...validationErrors, [name]: "" });
   };
@@ -43,18 +47,13 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const errors = {};
-    if (!form.name) {
-      errors.name = "Please enter your name.";
-    }
-    if (!form.email) {
+    if (!form.name.trim()) errors.name = "Please enter your name.";
+    if (!form.email.trim()) {
       errors.email = "Please enter your email.";
-    }
-    if (!form.message) {
-      errors.message = "Please enter your message.";
-    }
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
       errors.email = "Please enter a valid email address.";
     }
+    if (!form.message.trim()) errors.message = "Please enter your message.";
 
     if (Object.keys(errors).length > 0) {
       setValidationErrors(errors);
@@ -73,189 +72,202 @@ const Contact = () => {
           to_email: "josamogax@gmail.com",
           message: form.message,
         },
-        "RDHig-TwdMFXcUQev"
+        "RDHig-TwdMFXcUQev",
       )
       .then(
         () => {
           setLoading(false);
           setShowSuccessModal(true);
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
+          setForm({ name: "", email: "", message: "" });
         },
         (error) => {
           setLoading(false);
-
-          console.log(error);
-
+          console.error(error);
           setShowErrorModal(true);
-        }
+        },
       );
   };
 
   return (
     <>
-      {/* Success Modal */}
-      {showSuccessModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 backdrop-blur-sm">
-          <motion.div
-            initial={{ scale: 0.5, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="bg-tertiary rounded-2xl p-8 max-w-md mx-4 shadow-2xl border border-[#804dee]"
+      {showSuccessModal &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-success-title"
+            onClick={() => setShowSuccessModal(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           >
-            <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-[#804dee] to-[#bf61ff] rounded-full flex items-center justify-center">
-                <svg
-                  className="w-10 h-10 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-surface border border-white/10 rounded-3xl p-7 max-w-sm w-full text-center text-white-100"
+            >
+              <div className="w-11 h-11 mx-auto mb-4 rounded-full bg-gengar/20 text-gengar-soft flex items-center justify-center">
+                <Check className="w-5 h-5" />
               </div>
-              <h3 className="text-white text-2xl font-bold mb-3">
-                Message Sent!
+              <h3 id="contact-success-title" className="text-lg font-semibold">
+                Message sent
               </h3>
-              <p className="text-secondary text-base mb-6">
-                Thank you for reaching out! I'll get back to you as soon as
-                possible.
+              <p className="text-secondary text-sm mt-2 mb-6">
+                Thanks for reaching out. I&apos;ll reply as soon as possible.
               </p>
               <button
+                type="button"
                 onClick={() => setShowSuccessModal(false)}
-                className="bg-gradient-to-r from-[#804dee] to-[#bf61ff] py-3 px-8 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                className="w-full py-2.5 px-5 rounded-full bg-gengar hover:bg-gengar-bright text-white text-sm font-medium"
               >
                 Close
               </button>
             </div>
-          </motion.div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
 
-      {/* Error Modal */}
-      {showErrorModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 backdrop-blur-sm">
-          <motion.div
-            initial={{ scale: 0.5, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="bg-tertiary rounded-2xl p-8 max-w-md mx-4 shadow-2xl border border-red-500"
+      {showErrorModal &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-error-title"
+            onClick={() => setShowErrorModal(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
           >
-            <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center">
-                <svg
-                  className="w-10 h-10 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-surface border border-white/10 rounded-3xl p-7 max-w-sm w-full text-center text-white-100"
+            >
+              <div className="w-11 h-11 mx-auto mb-4 rounded-full bg-gengar-eye/20 text-gengar-eye flex items-center justify-center">
+                <X className="w-5 h-5" />
               </div>
-              <h3 className="text-white text-2xl font-bold mb-3">Oops!</h3>
-              <p className="text-secondary text-base mb-6">
-                Something went wrong. Please try again or contact me directly at
-                daniel.alvarez@sonofalvasolutions.com
+              <h3 id="contact-error-title" className="text-lg font-semibold">
+                Could not send
+              </h3>
+              <p className="text-secondary text-sm mt-2 mb-6">
+                Something went wrong sending your message. Please try again or
+                reach out via LinkedIn.
               </p>
               <button
+                type="button"
                 onClick={() => setShowErrorModal(false)}
-                className="bg-gradient-to-r from-red-500 to-red-700 py-3 px-8 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                className="w-full py-2.5 px-5 rounded-full border border-white/15 text-white-100 text-sm font-medium"
               >
                 Close
               </button>
             </div>
-          </motion.div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
 
-      <div className="xl:mt-12 xl:flex-row flex-col-reverse flex gap-10 overflow:hidden">
-        <motion.div
-          variants={slideIn("left", "tween", 0.2, 1)}
-          className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 text-white-100">
+        <div className="lg:col-span-5">
+          <h2 className={styles.sectionHeadText}>Contact</h2>
+          <p className="mt-3 text-secondary text-[15px] leading-relaxed">
+            Have a product idea, need a technical partner, or want to discuss a
+            role? Send a note using the form or connect below.
+          </p>
+
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface hover:bg-surface-elevated border border-white/10 hover:border-gengar-soft/40 text-white-100 text-[13.5px] font-medium transition-colors"
+            >
+              <GithubIcon className="w-4 h-4 text-gengar-soft" />
+              GitHub
+              <ArrowUpRight className="w-3.5 h-3.5 text-secondary" />
+            </a>
+
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface hover:bg-surface-elevated border border-white/10 hover:border-gengar-soft/40 text-white-100 text-[13.5px] font-medium transition-colors"
+            >
+              <LinkedinIcon className="w-4 h-4 text-gengar-soft" />
+              LinkedIn
+              <ArrowUpRight className="w-3.5 h-3.5 text-secondary" />
+            </a>
+          </div>
+        </div>
+
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          className="lg:col-span-7 space-y-5 bg-surface p-6 sm:p-8 rounded-3xl border border-white/[0.08]"
         >
-          <p className={styles.sectionSubText}>Let's get in touch</p>
-          <h3 className={styles.sectionHeadText}>Contact me</h3>
-          {/* Form structure */}
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="mt-12 flex flex-col gap-8"
-          >
-            {/* Name input */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">Your name</span>
+              <span className="text-white-100 text-[13px] font-medium mb-2">
+                Name
+              </span>
               <input
                 type="text"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="What's your name?"
-                className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium"
+                placeholder="Your name"
+                className="bg-primary border border-white/10 focus:border-gengar-soft py-3 px-4 placeholder:text-secondary/50 text-white-100 rounded-xl outline-none text-sm transition-colors"
               />
               {validationErrors.name && (
-                <span className="text-red-500">{validationErrors.name}</span>
+                <span className="text-gengar-eye text-xs mt-1.5">
+                  {validationErrors.name}
+                </span>
               )}
             </label>
-            {/* Email input */}
+
             <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">Your e-mail</span>
+              <span className="text-white-100 text-[13px] font-medium mb-2">
+                Email
+              </span>
               <input
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                placeholder="What's your e-mail?"
-                className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium"
+                placeholder="you@company.com"
+                className="bg-primary border border-white/10 focus:border-gengar-soft py-3 px-4 placeholder:text-secondary/50 text-white-100 rounded-xl outline-none text-sm transition-colors"
               />
               {validationErrors.email && (
-                <span className="text-red-500">{validationErrors.email}</span>
+                <span className="text-gengar-eye text-xs mt-1.5">
+                  {validationErrors.email}
+                </span>
               )}
             </label>
-            {/* Message input */}
-            <label className="flex flex-col">
-              <span className="text-white font-medium mb-4">Your message</span>
-              <textarea
-                rows="7"
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder="What do you require?"
-                className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outlined-none border-none font-medium"
-              />
-              {validationErrors.message && (
-                <span className="text-red-500">{validationErrors.message}</span>
-              )}
-            </label>
-            <button
-              type="submit"
-              className="bg-tertiary py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl"
-            >
-              {loading ? "Sending..." : "Send"}
-            </button>
-          </form>
-        </motion.div>
+          </div>
 
-        <motion.div
-          // variants={slideIn("right", "tween", 0.2, 1)}
-          className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
-        >
-          <EarthCanvas />
-        </motion.div>
+          <label className="flex flex-col">
+            <span className="text-white-100 text-[13px] font-medium mb-2">
+              Message
+            </span>
+            <textarea
+              rows="5"
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              placeholder="What are you building?"
+              className="bg-primary border border-white/10 focus:border-gengar-soft py-3 px-4 placeholder:text-secondary/50 text-white-100 rounded-xl outline-none text-sm transition-colors resize-none"
+            />
+            {validationErrors.message && (
+              <span className="text-gengar-eye text-xs mt-1.5">
+                {validationErrors.message}
+              </span>
+            )}
+          </label>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gengar hover:bg-gengar-bright disabled:opacity-60 text-white text-sm font-medium transition-colors shadow-lg shadow-gengar/25"
+          >
+            <Send className="w-3.5 h-3.5" />
+            {loading ? "Sending..." : "Send message"}
+          </button>
+        </form>
       </div>
     </>
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+export default SectionWrapper(Contact, "contact", "bg-surface-alt");

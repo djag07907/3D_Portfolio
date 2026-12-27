@@ -1,12 +1,4 @@
-// <!-- -----------------------------------------------------------------
-// @copyright    (C) 2023 SoAS
-// @file         App.jsx
-// @author       Daniel Alvarez <josamogax@gmail.com>
-// @brief        Portfolio main app file.
-// @details
-// ------------------------------------------------------------------ -->
-
-import React from "react";
+import { Download } from "lucide-react";
 
 function DownloadCVButton() {
   const downloadCV = () => {
@@ -20,10 +12,12 @@ function DownloadCVButton() {
 
   return (
     <button
+      type="button"
       onClick={downloadCV}
-      className="bg-sky-700 hover:bg-violet-900 text-white font-bold py-2 px-4 rounded"
+      className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/15 hover:border-white/30 text-secondary hover:text-white-100 text-[14px] font-medium transition-colors"
     >
-      Download my CV
+      <Download className="w-4 h-4" />
+      CV
     </button>
   );
 }

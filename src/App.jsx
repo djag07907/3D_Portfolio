@@ -1,44 +1,22 @@
-// <!-- -----------------------------------------------------------------
-// @copyright    (C) 2023 SoAS
-// @file         App.jsx
-// @author       Daniel Alvarez <josamogax@gmail.com>
-// @brief        Portfolio main app file.
-// @details
-// ------------------------------------------------------------------ -->
-
 import { BrowserRouter } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
 import { Navbar, Hero, JSONLD } from "./components";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import "./performance-monitor.js";
 
-// Lazy load heavy components
+const Works = lazy(() => import("./components/Works.jsx"));
 const About = lazy(() => import("./components/About.jsx"));
 const Experience = lazy(() => import("./components/Experience.jsx"));
 const Tech = lazy(() => import("./components/Tech.jsx"));
-const TechCard = lazy(() => import("./components/TechCard.jsx"));
-const Works = lazy(() => import("./components/Works.jsx"));
 const Contact = lazy(() => import("./components/Contact.jsx"));
-const StarsCanvas = lazy(() => import("./components/canvas/Stars.jsx"));
 
-// Loading fallback component
 const LoadingFallback = () => (
-  <div
-    style={{
-      minHeight: "200px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      color: "white",
-    }}
-  >
-    <div className="animate-pulse">Loading...</div>
+  <div className="min-h-[160px] flex items-center justify-center">
+    <div className="w-5 h-5 rounded-full border-2 border-white/10 border-t-gengar-soft animate-spin" />
   </div>
 );
 
 const App = () => {
-  const isMobile = window.innerWidth <= 768;
-
   useEffect(() => {
     const gaId = import.meta.env.VITE_GA_ID;
     if (gaId) {
@@ -60,53 +38,48 @@ const App = () => {
   return (
     <HelmetProvider>
       <BrowserRouter>
-        <div className="relative z-0 bg-primary">
+        <div className="relative z-0 bg-primary min-h-screen text-white-100">
           <JSONLD />
           <Helmet>
-            <title>Daniel Alvarez - Digital Partner & Full Stack Software Engineer</title>
+            <title>
+              Daniel Alvarez — Digital Partner &amp; Full Stack Software Engineer
+            </title>
             <meta
               name="description"
-              content="Daniel Alvarez is a Digital Partner & Full Stack Software Engineer helping businesses build & scale digital products. Specialized in Flutter, React Native, Next.js, Angular, Node.js, and Firebase."
+              content="Portfolio of Daniel Alvarez, Digital Partner & Full Stack Software Engineer."
             />
           </Helmet>
-          <div className="bg-hero-pattern-mobile sm:bg-hero-pattern bg-cover bg-no-repeat bg-center">
-            <Navbar />
-            <Hero />
-          </div>
-          <div
+
+          <Navbar />
+          <Hero />
+
+          <main
             className="below-fold"
             style={{ contentVisibility: "auto", containIntrinsicSize: "500px" }}
           >
             <Suspense fallback={<LoadingFallback />}>
+              <Works />
+            </Suspense>
+            <Suspense fallback={<LoadingFallback />}>
               <About />
             </Suspense>
-            {isMobile ? <br></br> : <div></div>}
             <Suspense fallback={<LoadingFallback />}>
               <Experience />
             </Suspense>
             <Suspense fallback={<LoadingFallback />}>
-              {isMobile ? <TechCard /> : <Tech />}
+              <Tech />
             </Suspense>
-            {isMobile ? <br></br> : <div></div>}
-            <Suspense fallback={<LoadingFallback />}>
-              <Works />
-            </Suspense>
-          </div>
-          {/* May change Feedback to Tech Content API fetching articles */}
-          {/* <Feedbacks /> https://www.youtube.com/watch?v=0fYi8SGA20k 2:01:05 */}
-          {/* {isMobile ? <br></br> : <div></div>} */}
-          {isMobile ? <br></br> : <div></div>}
-          <div className="text-center">
-            <p className="text-secondary text-[17px] max-w-8xl leading-[30px] mt-10">
-              More projects soon to be announced!
-            </p>
-          </div>
-          <div className="relative z-0">
             <Suspense fallback={<LoadingFallback />}>
               <Contact />
-              <StarsCanvas />
             </Suspense>
-          </div>
+          </main>
+
+          <footer className="bg-primary border-t border-white/[0.08] text-secondary">
+            <div className="py-8 px-6 sm:px-10 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+              <p>© {new Date().getFullYear()} Daniel Alvarez</p>
+              <p>Digital Partner &amp; Full-Stack Software Engineer</p>
+            </div>
+          </footer>
         </div>
       </BrowserRouter>
     </HelmetProvider>

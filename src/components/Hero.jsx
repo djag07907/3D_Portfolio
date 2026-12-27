@@ -1,89 +1,53 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { styles } from "../style";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import DownloadCVButton from "./CV";
 
 const Hero = () => {
-  const [showAnimation, setShowAnimation] = useState(false);
-
-  useEffect(() => {
-    // Delay slightly to ensure main thread is clear for initial paint
-    const timer = setTimeout(() => {
-      setShowAnimation(true);
-    }, 100);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <section className={`relative w-full h-screen mx-auto overflow-hidden`}>
-      <div className="absolute inset-x-0 bottom-0 top-0 bg-hero-pattern bg-cover bg-no-repeat bg-center z-0 hero-background" />
-
+    <section className="relative w-full bg-primary text-white-100 pt-36 pb-24 sm:pt-44 sm:pb-32 overflow-hidden">
+      {/* Subtle Gengar plum-violet atmospheric depth */}
       <div
-        className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5 z-10`}
-      >
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915eff]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
-        </div>
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-0 w-[680px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.18)_0%,rgba(14,12,22,0)_68%)]"
+      />
 
-        <div className="flex flex-col md:flex-row w-full justify-between items-center gap-10">
-          <div className="max-w-xl">
-            <h1 className={`${styles.heroHeadText} text-white`}>
-              Hi, I'm <span className="text-[#915eff]">Daniel</span>
-            </h1>
-            <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-              I engineer high-performance <br className="sm:block hidden" />
-              web and mobile products.
-            </p>
-            <div className="mt-6">
-              <h3 className="text-white-100 text-lg sm:text-xl font-light italic leading-relaxed">
-                "Crafting solutions that matter — because how you do anything is
-                how you do everything."
-              </h3>
-            </div>
+      <div className={`${styles.paddingX} max-w-6xl mx-auto relative z-10`}>
+        <div className="max-w-3xl">
+          <h1 className={styles.heroHeadText}>Daniel Alvarez</h1>
+          <p className="mt-3 text-[20px] sm:text-[24px] font-medium text-gengar-soft tracking-tight">
+            Full-Stack Software Engineer &amp; Digital Partner
+          </p>
+
+          <p className={`${styles.heroSubText} mt-6 max-w-2xl`}>
+            I build web and mobile software for startups and growing
+            businesses—from early product design and architecture to production
+            launch.
+          </p>
+
+          <p className="mt-6 text-[14px] text-secondary/85 italic border-l-2 border-gengar-bright/70 pl-3.5">
+            &ldquo;How you do anything is how you do everything.&rdquo;
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gengar hover:bg-gengar-bright text-white text-[14px] font-medium transition-colors shadow-lg shadow-gengar/25"
+            >
+              Get in touch
+              <ArrowRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-surface hover:bg-surface-elevated border border-white/[0.08] text-white-100 text-[14px] font-medium transition-colors"
+            >
+              Selected work
+              <ArrowDownRight className="w-4 h-4 text-gengar-soft" />
+            </a>
+
+            <DownloadCVButton />
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex-1 flex justify-center items-center relative w-full h-[300px] md:h-[400px]"
-          >
-            <div className="absolute inset-0 rounded-full bg-[#915EFF] opacity-10 blur-3xl scale-110"></div>
-            {showAnimation ? (
-              <DotLottieReact
-                src="/assets/animations/development.lottie"
-                autoplay
-                loop
-                style={{ width: "100%", height: "100%", maxWidth: "500px" }}
-              />
-            ) : (
-              <div className="w-[200px] h-[200px] bg-purple-900/10 rounded-full animate-pulse flex items-center justify-center">
-                <span className="text-purple-300 text-xs text-center">
-                  Loading...
-                </span>
-              </div>
-            )}
-          </motion.div>
         </div>
-      </div>
-
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center z-20 px-2 lg:px-0">
-        <a href="#about" aria-label="Scroll to about">
-          <div className="w-[30px] sm:w-[35px] h-[58px] sm:h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className="w-3 h-3 rounded-full bg-secondary mb-1"
-            />
-          </div>
-        </a>
       </div>
     </section>
   );

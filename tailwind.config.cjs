@@ -13,27 +13,32 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        primary: "#0E0C16",
+        "surface-alt": "#13101E",
+        surface: "#181426",
+        "surface-elevated": "#211C33",
+        secondary: "#9F9AB2",
+        "white-100": "#F5F4F8",
+        gengar: "#7C3AED",
+        "gengar-bright": "#8B5CF6",
+        "gengar-soft": "#A78BFA",
+        "gengar-eye": "#E11D48",
       },
       boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+        soft: "0 16px 40px -16px rgba(0, 0, 0, 0.7)",
+        "soft-lg": "0 24px 60px -16px rgba(124, 58, 237, 0.22)",
       },
       screens: {
         xs: "450px",
       },
       fontFamily: {
-        poppins: ["Poppins", "sans-serif"],
-      },
-      backgroundImage: {
-        "hero-pattern":
-          "url('/assets/herobg.webp'), url('/assets/herobg-optimized.png')",
-        "hero-pattern-mobile":
-          "url('/assets/herobg-mobile.webp'), url('/assets/herobg-mobile.png')",
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Plus Jakarta Sans",
+          "sans-serif",
+        ],
+        mono: ["JetBrains Mono", "monospace"],
       },
     },
   },

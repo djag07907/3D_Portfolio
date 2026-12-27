@@ -366,8 +366,9 @@ const projects = [
   // FLUTTER PROJECTS
   {
     name: "Vaeltryx Business Platform",
+    categories: ["Full-Stack", "Web", "Backend"],
     description:
-      "Developer-first business management platform designed to streamline software projects, client licenses, and billing compliance. Serves as a central operational hub for digital partners and entrepreneurs, featuring a premium dark mode dashboard, Lottie animations, and automated invoicing with client-customized PDF rendering.",
+      "Flutter web platform with a Supabase backend—streamlining software projects, client licenses, and billing compliance. Serves as a central operational hub for digital partners and entrepreneurs, featuring a dark mode dashboard, Lottie animations, and automated invoicing with client-customized PDF rendering.",
     tags: [
       {
         name: "flutter",
@@ -407,8 +408,9 @@ const projects = [
   },
   {
     name: "BUSCASA",
+    categories: ["Full-Stack", "Web", "Mobile", "Backend"],
     description:
-      "Full-stack real estate marketplace platform connecting property seekers with agents through intelligent geolocation search and secure transactions. Streamlines property discovery, agent communication, and deal closures with integrated payment processing across mobile and web platforms.",
+      "Full-stack real estate ecosystem—Flutter mobile app (iOS & Android), Next.js website, Angular backoffice, and Node.js backend with a Cybersource payment microservice. Connects property seekers with agents through intelligent geolocation search and secure transactions.",
     tags: [
       {
         name: "flutter",
@@ -468,8 +470,9 @@ const projects = [
   },
   {
     name: "Pecunia - Personal Finance Manager",
+    categories: ["Full-Stack", "Web", "Backend"],
     description:
-      "Web financial wellness platform that transforms spending habits through intelligent budgeting and visual analytics. Empowers users to achieve financial goals with multi-currency support, automated tracking, and actionable insights for smarter money management.",
+      "Flutter web finance platform backed by Firebase—transforming spending habits through intelligent budgeting and visual analytics. Empowers users to achieve financial goals with multi-currency support, automated tracking, and actionable insights.",
     tags: [
       {
         name: "flutter",
@@ -513,8 +516,9 @@ const projects = [
   },
   {
     name: "CODENAME: MUSHU-23",
+    categories: ["Full-Stack", "Mobile", "Web", "Backend"],
     description:
-      "Complete pet care platform revolutionizing how owners manage their pets' health and wellness. Combines digital medical records, veterinary guidance, and community insights with subscription-based premium features and seamless appointment scheduling with your favorite registered veterinarian.",
+      "Full-stack pet care platform—Flutter mobile app (iOS & Android), Next.js backoffice, and Supabase backend. Combines digital medical records, veterinary guidance, and subscription features with seamless appointment scheduling.",
     tags: [
       {
         name: "flutter",
@@ -564,65 +568,66 @@ const projects = [
     image: developing,
     source_code_link: "https://sonofalvasolutions.com/",
   },
-  {
-    name: "Powerboard - PBI Dashboard Manager",
-    description:
-      "Enterprise BI solution that centralizes data visualization and reporting for multi-national teams. Accelerates decision-making through role-based dashboard access, automated insights, and collaborative analytics with granular license control.",
-    tags: [
-      {
-        name: "flutter",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "powerbi",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "strapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "authentication",
-        color: "green-text-gradient",
-      },
-      {
-        name: "rbac",
-        color: "green-text-gradient",
-      },
-      {
-        name: "license-management",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "analytics",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "i18n",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "modular-design",
-        color: "green-text-gradient",
-      },
-      {
-        name: "multi-tenant",
-        color: "green-text-gradient",
-      },
-    ],
-    image: powerboard,
-    source_code_link: "https://sonofalvasolutions.com/",
-  },
+  // {
+  //   name: "Powerboard - PBI Dashboard Manager",
+  //   description:
+  //     "Enterprise BI solution that centralizes data visualization and reporting for multi-national teams. Accelerates decision-making through role-based dashboard access, automated insights, and collaborative analytics with granular license control.",
+  //   tags: [
+  //     {
+  //       name: "flutter",
+  //       color: "blue-text-gradient",
+  //     },
+  //     {
+  //       name: "powerbi",
+  //       color: "blue-text-gradient",
+  //     },
+  //     {
+  //       name: "strapi",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "restapi",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "authentication",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "rbac",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "license-management",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "analytics",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "i18n",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "modular-design",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "multi-tenant",
+  //       color: "green-text-gradient",
+  //     },
+  //   ],
+  //   image: powerboard,
+  //   source_code_link: "https://sonofalvasolutions.com/",
+  // },
 
   // NEXT.JS PROJECTS
   {
     name: "Vaeltryx Landing Page",
+    categories: ["Web", "Design"],
     description:
-      "High-performance marketing landing page for the Vaeltryx platform. Tailored to showcase corporate services, project catalog previews, pricing details, and license registration options. Integrates interactive elements, contact forms, and fluid micro-animations to drive user onboarding.",
+      "Next.js marketing website for the Vaeltryx platform—showcasing corporate services, project catalog previews, pricing details, and license registration options with interactive contact forms and fluid micro-animations.",
     tags: [
       {
         name: "nextjs",
@@ -658,8 +663,9 @@ const projects = [
   },
   {
     name: "Nova Aetherium",
+    categories: ["Full-Stack", "Web", "Backend"],
     description:
-      "Scalable evaluation platform that modernizes academic competitions and tech fairs. Eliminates manual judging bottlenecks with real-time scoring, automated workflows, and live leaderboards, supporting hundreds of concurrent evaluations with complete administrative oversight.",
+      "Next.js web platform, Next.js backoffice, and Firebase backend built to modernize academic competitions and tech fairs. Eliminates manual judging bottlenecks with real-time scoring, automated workflows, and live leaderboards.",
     tags: [
       {
         name: "nextjs",
@@ -708,8 +714,9 @@ const projects = [
   },
   {
     name: "Developer Blog Platform",
+    categories: ["Full-Stack", "Web", "Backend"],
     description:
-      "Headless CMS project built specifically for personal technical content creation and education. Streamlines software development blogging with code syntax highlighting, version-controlled posts, and SEO optimization, driving audience engagement through analytics-backed insights.",
+      "Next.js web publication powered by a Strapi headless CMS backend for technical content creation and education. Streamlines blogging with syntax highlighting, version-controlled posts, and SEO optimization.",
     tags: [
       {
         name: "nextjs",
@@ -754,8 +761,9 @@ const projects = [
   },
   {
     name: "Email Signature Generator",
+    category: "Web",
     description:
-      "Intuitive web tool that creates professional, branded email signatures in minutes. Eliminates design complexity with selectable templates, real-time preview, and universal email client compatibility, perfect for teams maintaining consistent corporate identity.",
+      "Next.js web tool that creates branded email signatures in minutes. Eliminates design complexity with selectable templates, real-time preview, and universal email client compatibility.",
     tags: [
       {
         name: "nextjs",
@@ -793,8 +801,9 @@ const projects = [
   // REACT NATIVE PROJECTS
   {
     name: "MASARI",
+    categories: ["Full-Stack", "Mobile", "Backend"],
     description:
-      "Enterprise fintech platform merging digital wallet capabilities with multi-location business operations. Enables secure money transfers, KYC-compliant onboarding, and promotional campaigns while providing transaction analytics for data-driven business growth.",
+      "Enterprise fintech ecosystem—React Native app (iOS & Android), Ruby backend, and Ruby backoffice with Cybersource payments integrated. Enables digital wallet transfers, KYC-compliant onboarding, and transaction analytics.",
     tags: [
       {
         name: "react-native",
@@ -852,8 +861,9 @@ const projects = [
   // REACT.JS PROJECTS
   {
     name: "SoAS Landing Page",
+    categories: ["Web", "Design"],
     description:
-      "Corporate website that converts visitors into clients through engaging animations and seamless user experience. Showcases comprehensive service offerings with optimized load times and interactive contact capabilities.",
+      "Next.js corporate website built to convert visitors into clients with engaging animations, fast load times, service showcases, and interactive contact flows.",
     tags: [
       {
         name: "reactjs",
@@ -897,8 +907,9 @@ const projects = [
   },
   {
     name: "Spot Mind-Mapping",
+    category: "Web",
     description:
-      "Visual thinking tool that transforms ideas into structured mind maps instantly. Enhances brainstorming and project planning with intuitive node connections, persistent storage, and simple design, enabling teams to visualize complex concepts effortlessly.",
+      "Pure React.js web application that turns ideas into structured mind maps instantly. Enhances brainstorming and project planning with intuitive node connections and persistent storage.",
     tags: [
       {
         name: "reactjs",
@@ -934,57 +945,58 @@ const projects = [
   },
 
   // ANGULAR PROJECTS
-  {
-    name: "Angular Backoffice Template",
-    description:
-      "Production-ready enterprise template that accelerates admin panel development by 60%. Provides secure authentication simulation, modular architecture, and best-practice patterns out-of-the-box, reducing time-to-market for internal management systems.",
-    tags: [
-      {
-        name: "angular",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "typescript",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "authentication",
-        color: "green-text-gradient",
-      },
-      {
-        name: "jwt",
-        color: "green-text-gradient",
-      },
-      {
-        name: "i18n",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "modular-design",
-        color: "green-text-gradient",
-      },
-      {
-        name: "routing",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "lazy-loading",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "responsive",
-        color: "blue-text-gradient",
-      },
-    ],
-    image: angulartemplate,
-    source_code_link: "https://sonofalvasolutions.com/",
-  },
+  // {
+  //   name: "Angular Backoffice Template",
+  //   description:
+  //     "Production-ready enterprise template that accelerates admin panel development by 60%. Provides secure authentication simulation, modular architecture, and best-practice patterns out-of-the-box, reducing time-to-market for internal management systems.",
+  //   tags: [
+  //     {
+  //       name: "angular",
+  //       color: "blue-text-gradient",
+  //     },
+  //     {
+  //       name: "typescript",
+  //       color: "blue-text-gradient",
+  //     },
+  //     {
+  //       name: "authentication",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "jwt",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "i18n",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "modular-design",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "routing",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "lazy-loading",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "responsive",
+  //       color: "blue-text-gradient",
+  //     },
+  //   ],
+  //   image: angulartemplate,
+  //   source_code_link: "https://sonofalvasolutions.com/",
+  // },
 
   // KOTLIN/ANDROID PROJECTS
   {
     name: "Tato Platform",
+    categories: ["Full-Stack", "Mobile", "Backend"],
     description:
-      "On-demand service marketplace bridging the gap between skilled professionals and clients across regions. Streamlines job discovery, real-time communication, and secure bookings with intelligent geolocation matching and reputation management.",
+      "Native Kotlin Android app backed by Firebase—bridging skilled professionals and clients with job discovery, real-time messaging, geolocation matching, and secure bookings.",
     tags: [
       {
         name: "kotlin",
@@ -1018,85 +1030,113 @@ const projects = [
     image: tato,
     source_code_link: "https://www.youtube.com/watch?v=huN8egefT2Y",
   },
-  {
-    name: "Got It Noted",
-    description:
-      "Productivity-focused note-taking app that captures ideas in any format—text, voice, or checklist. Combines powerful search with offline-first design and cloud sync, ensuring your notes are always accessible and organized. Enhanced redesign in progress.",
-    tags: [
-      {
-        name: "kotlin",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "room-database",
-        color: "green-text-gradient",
-      },
-      {
-        name: "mvvm",
-        color: "green-text-gradient",
-      },
-      {
-        name: "cloud-sync",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "multimedia",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "android",
-        color: "green-text-gradient",
-      },
-    ],
-    image: gotitnoted,
-    source_code_link:
-      "https://play.google.com/store/apps/details?id=solutions.alva.of.son.gotItNoted&pcampaignid=web_share",
-  },
-  {
-    name: "KARLA SL",
-    description:
-      "Accessibility platform breaking communication barriers through sign language translation and education. Connects hearing and deaf communities with voice-to-sign features, interactive learning, and social engagement, promoting inclusion through technology.",
-    tags: [
-      {
-        name: "kotlin",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "ml-kit",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "speech-recognition",
-        color: "green-text-gradient",
-      },
-      {
-        name: "mvvm",
-        color: "green-text-gradient",
-      },
-      {
-        name: "gamification",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "accessibility",
-        color: "green-text-gradient",
-      },
-      {
-        name: "android",
-        color: "green-text-gradient",
-      },
-    ],
-    image: karlasl,
-    source_code_link: "https://github.com/",
-  },
+  // {
+  //   name: "Got It Noted",
+  //   description:
+  //     "Productivity-focused note-taking app that captures ideas in any format—text, voice, or checklist. Combines powerful search with offline-first design and cloud sync, ensuring your notes are always accessible and organized. Enhanced redesign in progress.",
+  //   tags: [
+  //     {
+  //       name: "kotlin",
+  //       color: "blue-text-gradient",
+  //     },
+  //     {
+  //       name: "restapi",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "room-database",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "mvvm",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "cloud-sync",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "multimedia",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "android",
+  //       color: "green-text-gradient",
+  //     },
+  //   ],
+  //   image: gotitnoted,
+  //   source_code_link:
+  //     "https://play.google.com/store/apps/details?id=solutions.alva.of.son.gotItNoted&pcampaignid=web_share",
+  // },
+  // {
+  //   name: "KARLA SL",
+  //   description:
+  //     "Accessibility platform breaking communication barriers through sign language translation and education. Connects hearing and deaf communities with voice-to-sign features, interactive learning, and social engagement, promoting inclusion through technology.",
+  //   tags: [
+  //     {
+  //       name: "kotlin",
+  //       color: "blue-text-gradient",
+  //     },
+  //     {
+  //       name: "restapi",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "ml-kit",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "speech-recognition",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "mvvm",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "gamification",
+  //       color: "pink-text-gradient",
+  //     },
+  //     {
+  //       name: "accessibility",
+  //       color: "green-text-gradient",
+  //     },
+  //     {
+  //       name: "android",
+  //       color: "green-text-gradient",
+  //     },
+  //   ],
+  //   image: karlasl,
+  //   source_code_link: "https://github.com/",
+  // },
 ];
 
-export { services, technologies, experiences, testimonials, projects };
+// Curated 6 projects shown by default in Selected Work (in display order).
+// Reorder lines or comment/uncomment any project name below to change the curated 6.
+const curatedProjectNames = [
+  "Vaeltryx Business Platform",
+  "BUSCASA",
+  "MASARI",
+  "Pecunia - Personal Finance Manager",
+  "Nova Aetherium",
+  "CODENAME: MUSHU-23",
+  // "Powerboard - PBI Dashboard Manager",
+  // "Vaeltryx Landing Page",
+  // "Developer Blog Platform",
+  // "Email Signature Generator",
+  // "SoAS Landing Page",
+  // "Spot Mind-Mapping",
+  // "Angular Backoffice Template",
+  // "Tato Platform",
+  // "Got It Noted",
+  // "KARLA SL",
+];
+
+export {
+  services,
+  technologies,
+  experiences,
+  testimonials,
+  projects,
+  curatedProjectNames,
+};

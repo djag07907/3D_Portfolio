@@ -1,108 +1,79 @@
-// <!-- -----------------------------------------------------------------
-// @copyright    (C) 2023 SoAS
-// @file         About.jsx
-// @author       Daniel Alvarez <josamogax@gmail.com>
-// @brief        About section component file.
-// @details
-// ------------------------------------------------------------------ -->
-
-import React from "react";
-import ParallaxTilt from "react-parallax-tilt";
-import { motion } from "framer-motion";
-import { styles } from "../style";
-import { services } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
-import { SectionWrapper } from "../hoc";
-import DownloadCVButton from "./CV";
 import { Helmet } from "react-helmet-async";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { useInView } from "react-intersection-observer";
+import { styles } from "../style";
+import { SectionWrapper } from "../hoc";
 
-const ServiceCard = ({ index, title, iconName }) => {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  return (
-    <ParallaxTilt className="xs:w-[250px] w-full">
-      <motion.div
-        ref={ref}
-        variants={fadeIn("right", "spring", 0.5 * index, 0.75)}
-        className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
-      >
-        <div
-          options={{
-            max: 45,
-            scale: 1,
-            speed: 450,
-          }}
-          className="bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col"
-        >
-          {inView ? (
-            <DotLottieReact
-              src={`/assets/animations/${iconName}.lottie`}
-              autoplay
-              loop
-              style={{ height: 150, width: 150 }}
-            />
-          ) : (
-            <div
-              style={{ height: 150, width: 150 }}
-              className="flex items-center justify-center bg-purple-900/10 rounded-full animate-pulse"
-            >
-              <span className="text-purple-300 text-xs">Loading...</span>
-            </div>
-          )}
-          <h3 className="text-white text-[20px] font-bold text-center">
-            {title}
-          </h3>
-        </div>
-      </motion.div>
-    </ParallaxTilt>
-  );
-};
+const disciplines = [
+  {
+    name: "Web Applications",
+    detail: "React, Next.js, Angular, Node.js, and Nest.js built for speed and scale.",
+  },
+  {
+    name: "Mobile Apps",
+    detail: "Cross-platform iOS and Android products with Flutter and React Native.",
+  },
+  {
+    name: "UX/UI & Product Design",
+    detail: "Clean interfaces, Figma design systems, and thoughtful user flows.",
+  },
+  {
+    name: "Software Consultancy",
+    detail: "Pre-code discovery, architecture reviews, and pragmatic product scoping.",
+  },
+];
 
 const About = () => {
   return (
     <>
       <Helmet>
-        <title>Daniel Alvarez - Digital Partner & Full Stack Engineer</title>
+        <title>Daniel Alvarez — About</title>
         <meta
           name="description"
-          content="Daniel Alvarez is a Digital Partner & Full Stack Software Engineer helping businesses build & scale digital products. Specialized in Flutter, React Native, Next.js, Node.js, TypeScript, and Firebase."
+          content="Daniel Alvarez is a Digital Partner & Full Stack Software Engineer helping businesses build & scale digital products."
         />
       </Helmet>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>About me</h2>
-      </motion.div>
-      <motion.p
-        className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
-        variants={fadeIn("", "", 0.1, 1)}
-      >
-        Most businesses don't need more software — they need the right software.
-        That's the perspective I bring as a Digital Partner and a Full Stack
-        Software Engineer. I specialize in bridging the gap between technical
-        execution and business goals, helping teams design, build, and scale
-        products that support real growth.
-        <br />
-        <br />
-        With over five years of professional experience, I collaborate with
-        startups and established teams alike. I believe the best conversations
-        happen before coding starts — discussing ideas, aligning priorities, and
-        making sure we're solving the right problem.
-      </motion.p>
-      <div className="mt-20 flex flex-wrap gap-10 content-center">
-        <DownloadCVButton />
-      </div>
-      <div className="mt-10 flex flex-wrap gap-10 content-center justify-center">
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
-        ))}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-4">
+          <h2 className={styles.sectionHeadText}>About</h2>
+        </div>
+
+        <div className="lg:col-span-8">
+          <div className="space-y-4 text-secondary text-[16px] sm:text-[17px] leading-[1.7]">
+            <p>
+              Most businesses don&apos;t need more software—they need the{" "}
+              <span className="text-white-100 font-medium">right software</span>.
+              That&apos;s the perspective I bring as a Digital Partner and
+              Full-Stack Software Engineer. I bridge technical execution and
+              business goals, helping teams design, build, and scale products
+              that support real growth.
+            </p>
+            <p>
+              With over five years of professional experience, I work with
+              startups and established teams alike. The best conversations
+              happen before coding starts—aligning priorities and making sure
+              we&apos;re solving the right problem.
+            </p>
+          </div>
+
+          <div className="mt-10 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+            {disciplines.map((item) => (
+              <div
+                key={item.name}
+                className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+              >
+                <span className="text-white-100 font-medium text-[15px] shrink-0">
+                  {item.name}
+                </span>
+                <span className="text-secondary text-[14px] sm:text-right">
+                  {item.detail}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </>
   );
 };
 
-export default SectionWrapper(About, "about");
+export default SectionWrapper(About, "about", "bg-primary");

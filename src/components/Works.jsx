@@ -1,127 +1,441 @@
-// <!-- -----------------------------------------------------------------
-// @copyright    (C) 2023 SoAS
-// @file         Work.jsx
-// @author       Daniel Alvarez <josamogax@gmail.com>
-// @brief        Component to display the work and projects section information.
-// @details
-// ------------------------------------------------------------------ -->
-
-import OptimizedTilt from "./OptimizedTilt";
-import { motion } from "framer-motion";
-import { styles } from "../style";
-import { github, link } from "../assets";
-import { SectionWrapper } from "../hoc";
-import { projects } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown, ChevronUp, X } from "lucide-react";
+import { GithubIcon } from "./SocialIcons";
 import { Helmet } from "react-helmet-async";
+import { styles } from "../style";
+import { SectionWrapper } from "../hoc";
+import { curatedProjectNames, projects } from "../constants";
 
-const ProjectCard = ({
-  index,
-  name,
-  description,
-  tags,
-  image,
-  source_code_link,
-}) => {
-  // Spring is the type of animation
+const CURATED_LIMIT = 6;
+const PREFERRED_CATEGORY_ORDER = ["Full-Stack", "Web", "Mobile", "Backend", "Design"];
+
+const isRealGithubRepoUrl = (url) => {
+  if (typeof url !== "string") return false;
+  try {
+    const parsed = new URL(url.trim());
+    const segments = parsed.pathname.split("/").filter(Boolean);
+    return (
+      (parsed.hostname === "github.com" || parsed.hostname === "www.github.com") &&
+      segments.length >= 2
+    );
+  } catch {
+    return false;
+  }
+};
+
+const getRealGithubUrl = (project) => {
+  if (isRealGithubRepoUrl(project.github_link)) return project.github_link;
+  if (isRealGithubRepoUrl(project.repo_link)) return project.repo_link;
+  if (isRealGithubRepoUrl(project.source_code_link)) {
+    return project.source_code_link;
+  }
+  return null;
+};
+
+/**
+ * Returns the category list for a project.
+ * Supports explicit `project.categories` (array) or `project.category` (string),
+ * with automatic tag-based fallback so new categories appear dynamically.
+ */
+const getProjectCategories = (project) => {
+  if (Array.isArray(project.categories) && project.categories.length > 0) {
+    return project.categories;
+  }
+  if (typeof project.category === "string" && project.category.trim()) {
+    return [project.category.trim()];
+  }
+
+  const tagNames = project.tags.map((t) => t.name.toLowerCase());
+  const text = `${project.name} ${project.description}`.toLowerCase();
+
+  if (
+    tagNames.some((t) =>
+      ["flutter", "reactnative", "react-native", "kotlin", "mobile"].includes(t)
+    )
+  ) {
+    return ["Mobile"];
+  }
+  if (
+    tagNames.some((t) =>
+      ["figma", "ux/ui", "ui/ux", "design", "wordpress"].includes(t)
+    ) ||
+    text.includes("landing") ||
+    text.includes("design")
+  ) {
+    return ["Design"];
+  }
+  if (
+    tagNames.some((t) =>
+      ["nestjs", "nest.js", "express", "graphql", "microservices"].includes(t)
+    )
+  ) {
+    return ["Backend"];
+  }
+  return ["Web"];
+};
+
+const getOrderedProjects = (allProjects) => {
+  const byName = new Map(allProjects.map((p) => [p.name, p]));
+  const ordered = [];
+  const seen = new Set();
+
+  for (const name of curatedProjectNames) {
+    const match = byName.get(name);
+    if (match && !seen.has(match.name)) {
+      ordered.push(match);
+      seen.add(match.name);
+    }
+  }
+
+  for (const project of allProjects) {
+    if (project.featured && !seen.has(project.name)) {
+      ordered.push(project);
+      seen.add(project.name);
+    }
+  }
+
+  for (const project of allProjects) {
+    if (!seen.has(project.name)) {
+      ordered.push(project);
+      seen.add(project.name);
+    }
+  }
+
+  return ordered;
+};
+
+const ProjectCard = ({ project, onSelect }) => {
+  const visibleTags = project.tags.slice(0, 4);
+  const remainingTagsCount = Math.max(0, project.tags.length - 4);
+  const primaryCategory = getProjectCategories(project)[0];
+  const githubUrl = getRealGithubUrl(project);
+  const liveUrl =
+    project.source_code_link && !isRealGithubRepoUrl(project.source_code_link)
+      ? project.source_code_link
+      : null;
+
   return (
-    <motion.div
-      variants={fadeIn("up", "spring", index * 0.05, 0.4)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+    <article
+      onClick={() => onSelect(project)}
+      className="group cursor-pointer bg-surface rounded-3xl p-4 sm:p-5 border border-white/[0.07] hover:border-gengar-soft/35 shadow-soft hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
     >
-      {/* Project card structure */}
-      <OptimizedTilt className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full">
-        {/* Project card properties */}
-        <div className="relative w-full h-[230px]">
-          <img
-            src={image}
-            alt="project_image"
-            title="project-title"
-            className="w-full h-full object-cover rounded-2xl bg-white"
-          />
-          <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-            <div
-              onClick={() => window.open(source_code_link, "blank")}
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-            >
-              {/* To open GitHub repository */}
-              <img
-                src={link}
-                alt="Link to Project"
-                title="project-link"
-                className="w-1/2 h-1/2 object-contain"
-              />
-            </div>
+      <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-primary">
+        <img
+          src={project.image}
+          alt={project.name}
+          loading="lazy"
+          className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+        />
+        {(githubUrl || liveUrl) && (
+          <div className="absolute top-3 right-3 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${project.name} GitHub repository`}
+                className="w-9 h-9 rounded-full bg-primary/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white-100 hover:bg-gengar hover:border-gengar transition-colors"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+            )}
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Open ${project.name}`}
+                className="w-9 h-9 rounded-full bg-primary/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white-100 hover:bg-gengar hover:border-gengar transition-colors"
+              >
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
           </div>
+        )}
+      </div>
+
+      <div className="pt-5 px-1 flex-1 flex flex-col justify-between">
+        <div>
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="text-white-100 font-semibold text-[19px] tracking-tight group-hover:text-gengar-soft transition-colors">
+              {project.name}
+            </h3>
+            <span className="text-[12px] font-medium text-gengar-soft bg-gengar/15 px-2.5 py-0.5 rounded-full shrink-0">
+              {primaryCategory}
+            </span>
+          </div>
+
+          <p className="mt-2 text-secondary text-[14.5px] leading-relaxed line-clamp-2">
+            {project.description}
+          </p>
         </div>
-        {/* Project cards text properties */}
-        <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{description}</p>
-        </div>
-        {/* Project cards tech stack hashtags */}
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <p key={tag.name} className={`text-[14px] ${tag.color}`}>
-              #{tag.name}
-            </p>
+
+        <div className="mt-4 pt-3.5 border-t border-white/[0.07] flex flex-wrap gap-1.5">
+          {visibleTags.map((tag) => (
+            <span
+              key={tag.name}
+              className="px-2.5 py-0.5 rounded-md bg-primary/80 border border-white/[0.06] text-[12px] text-secondary"
+            >
+              {tag.name}
+            </span>
           ))}
+          {remainingTagsCount > 0 && (
+            <span className="px-2.5 py-0.5 rounded-md bg-gengar/10 border border-gengar/25 text-[12px] text-gengar-soft font-medium">
+              +{remainingTagsCount} more
+            </span>
+          )}
         </div>
-      </OptimizedTilt>
-    </motion.div>
+      </div>
+    </article>
   );
 };
 
 const Works = () => {
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [showAll, setShowAll] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const filters = useMemo(() => {
+    const present = new Set();
+    projects.forEach((p) => {
+      getProjectCategories(p).forEach((cat) => present.add(cat));
+    });
+
+    const ordered = [
+      ...PREFERRED_CATEGORY_ORDER.filter((cat) => present.has(cat)),
+      ...[...present].filter((cat) => !PREFERRED_CATEGORY_ORDER.includes(cat)),
+    ];
+
+    return ["All", ...ordered];
+  }, []);
+
+  const orderedProjects = useMemo(() => getOrderedProjects(projects), []);
+
+  const matchingProjects = useMemo(() => {
+    if (activeFilter === "All") {
+      return showAll ? orderedProjects : orderedProjects.slice(0, CURATED_LIMIT);
+    }
+    return orderedProjects.filter((p) =>
+      getProjectCategories(p).includes(activeFilter)
+    );
+  }, [activeFilter, orderedProjects, showAll]);
+
+  const visibleProjects = useMemo(() => {
+    if (activeFilter === "All" || showAll) return matchingProjects;
+    return matchingProjects.slice(0, CURATED_LIMIT);
+  }, [activeFilter, matchingProjects, showAll]);
+
+  const totalForFilter =
+    activeFilter === "All" ? projects.length : matchingProjects.length;
+  const canToggleMore = totalForFilter > CURATED_LIMIT;
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedProject]);
+
+  const handleFilterChange = (filter) => {
+    setActiveFilter(filter);
+    setShowAll(false);
+  };
+
+  const selectedGithubUrl = selectedProject
+    ? getRealGithubUrl(selectedProject)
+    : null;
+  const selectedLiveUrl =
+    selectedProject?.source_code_link &&
+    !isRealGithubRepoUrl(selectedProject.source_code_link)
+      ? selectedProject.source_code_link
+      : null;
+
   return (
     <>
       <Helmet>
-        <title>Daniel Alvarez - Professional Portfolio</title>
+        <title>Daniel Alvarez — Work</title>
         <meta
           name="description"
-          content="Daniel Alvarez's portfolio of real-world projects provides a
-          comprehensive showcase of his skills and expertise, with each project
-          carefully curated to demonstrate his capacity for effective project
-          management and problem-solving."
+          content="Selected web, mobile, and UX/UI engineering projects by Daniel Alvarez."
         />
       </Helmet>
-      <motion.div
-        variants={textVariant()}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <p className={styles.sectionSubText}>My work</p>
-        <h2 className={styles.sectionHeadText}>Projects</h2>
-      </motion.div>
 
-      <div className="w-full flex">
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
-        >
-          As a seasoned Software Engineer, I pride myself on my ability to
-          tackle complex challenges and work with a diverse range of
-          technologies. My portfolio of real-world projects provides a
-          comprehensive showcase of my skills and expertise, with each project
-          carefully curated to demonstrate my capacity for effective project
-          management and problem-solving. You can explore the technical depths
-          of each project and witness firsthand the quality of my work.
-        </motion.p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <h2 className={styles.sectionHeadText}>Selected Work</h2>
+          <p className={`${styles.sectionSubText} mt-2 max-w-xl`}>
+            Products and platforms I&apos;ve designed, architected, and shipped.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1 bg-surface p-1 rounded-full border border-white/[0.08] w-fit">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              onClick={() => handleFilterChange(filter)}
+              className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-all ${
+                activeFilter === filter
+                  ? "bg-gengar text-white shadow-sm"
+                  : "text-secondary hover:text-white-100"
+              }`}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-20 flex flex-wrap gap-7 justify-center pb-12">
-        {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-7">
+        {visibleProjects.map((project) => (
+          <ProjectCard
+            key={project.name}
+            project={project}
+            onSelect={setSelectedProject}
+          />
         ))}
       </div>
+
+      {canToggleMore && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-surface hover:bg-surface-elevated border border-white/10 text-white-100 text-[14px] font-medium transition-colors"
+          >
+            {showAll ? (
+              <>
+                Show curated {CURATED_LIMIT}
+                <ChevronUp className="w-4 h-4 text-secondary" />
+              </>
+            ) : (
+              <>
+                Show all {totalForFilter} projects
+                <ChevronDown className="w-4 h-4 text-gengar-soft" />
+              </>
+            )}
+          </button>
+        </div>
+      )}
+
+      {createPortal(
+        <AnimatePresence>
+          {selectedProject && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97, y: 8 }}
+                transition={{ duration: 0.18 }}
+                onClick={(e) => e.stopPropagation()}
+                className="bg-surface rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-white/10"
+              >
+                <div className="relative aspect-[16/9] bg-primary">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    aria-label="Close modal"
+                    className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-primary/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white-100 hover:bg-surface-elevated"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="p-6 sm:p-8">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3
+                      id="project-modal-title"
+                      className="text-white-100 text-2xl font-semibold tracking-tight"
+                    >
+                      {selectedProject.name}
+                    </h3>
+                    <span className="text-xs font-medium text-gengar-soft bg-gengar/15 px-2.5 py-1 rounded-full">
+                      {getProjectCategories(selectedProject)[0]}
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-secondary text-[15px] leading-relaxed">
+                    {selectedProject.description}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {selectedProject.tags.map((tag) => (
+                      <span
+                        key={tag.name}
+                        className="px-3 py-1 rounded-lg bg-primary border border-white/[0.08] text-[12px] text-secondary"
+                      >
+                        {tag.name}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-7 pt-5 border-t border-white/[0.08] flex flex-wrap justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(null)}
+                      className="px-5 py-2.5 rounded-full border border-white/10 text-secondary hover:text-white-100 text-sm font-medium"
+                    >
+                      Close
+                    </button>
+                    {selectedGithubUrl && (
+                      <a
+                        href={selectedGithubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 hover:border-gengar-soft/50 text-white-100 text-sm font-medium transition-colors"
+                      >
+                        <GithubIcon className="w-4 h-4" />
+                        GitHub
+                      </a>
+                    )}
+                    {selectedLiveUrl && (
+                      <a
+                        href={selectedLiveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-gengar hover:bg-gengar-bright text-white text-sm font-medium transition-colors"
+                      >
+                        Visit project
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 };
 
-export default SectionWrapper(Works, "projects");
+export default SectionWrapper(Works, "projects", "bg-surface-alt");

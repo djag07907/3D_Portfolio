@@ -1,82 +1,153 @@
-// <!-- -----------------------------------------------------------------
-// @copyright    (C) 2023 SoAS
-// @file         Tech.jsx
-// @author       Daniel Alvarez <josamogax@gmail.com>
-// @brief        Component to display the tech stacks 3D information.
-// @details
-// ------------------------------------------------------------------ -->
-
+import { useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { LayoutGrid, List } from "lucide-react";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../constants";
-import { motion } from "framer-motion";
-import { fadeIn, textVariant } from "../utils/motion";
 import { styles } from "../style";
-import OptimizedTilt from "./OptimizedTilt";
-import { Helmet } from "react-helmet-async";
 
-const TechCardItem = ({ index, name, icon, detail }) => {
-  return (
-    <motion.div
-      variants={fadeIn("up", "spring", index * 0.05, 0.4)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
-    >
-      <OptimizedTilt className="bg-tertiary p-5 rounded-2xl w-full">
-        <div className="relative w-full h-[120px]">
-          <img
-            src={icon}
-            alt="tech_detail"
-            title="tech-detail"
-            className="w-full h-full object-contain rounded-2xl bg-white"
-          />
-        </div>
-        <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{detail}</p>
-        </div>
-      </OptimizedTilt>
-    </motion.div>
-  );
-};
+const categories = [
+  {
+    title: "Frontend & Mobile",
+    subtitle: "Interfaces, cross-platform apps & interactive experiences",
+    match: [
+      "HTML+CSS+JS",
+      "React.js",
+      "TypeScript",
+      "Next.js",
+      "Angular",
+      "Flutter",
+      "React Native",
+      "Kotlin",
+    ],
+  },
+  {
+    title: "Backend & Data",
+    subtitle: "APIs, databases, real-time sync & scalable services",
+    match: ["Node.js", "Nest.js", "Firebase", "C#", "PostgreSQL"],
+  },
+  {
+    title: "Design & Platforms",
+    subtitle: "Product design systems, prototyping & content platforms",
+    match: ["Figma", "WordPress"],
+  },
+];
 
 const Tech = () => {
+  const [layout, setLayout] = useState("matrix");
+
+  const groups = categories.map((cat) => ({
+    ...cat,
+    items: technologies.filter((t) => cat.match.includes(t.name)),
+  }));
+
   return (
     <>
       <Helmet>
-        <title>Daniel Alvarez - Tech Skills</title>
+        <title>Daniel Alvarez — Tech Stack</title>
         <meta
           name="description"
-          content="During my career as a Software Engineer, I've obtained a diverse skill
-          set and a wide range of valuable experience with different
-          technologies. My preferred Tech Stack is the following."
+          content="Technologies Daniel Alvarez uses across web, mobile, and backend engineering."
         />
       </Helmet>
-      <motion.div variants={textVariant()}>
-        {/* <p className={styles.sectionSubText}>My Tech Stack</p> */}
-        <h2 className={styles.sectionHeadText}>My Tech Stack</h2>
-      </motion.div>
-      <div className="w-full flex">
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
+
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <h2 className={styles.sectionHeadText}>Tech Stack</h2>
+          <p className={`${styles.sectionSubText} mt-2`}>
+            Tools I use daily in production.
+          </p>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Tech stack layout"
+          className="flex items-center gap-1 bg-surface p-1 rounded-full border border-white/[0.08] w-fit"
         >
-          During my career as a Software Engineer, I've obtained a diverse skill
-          set and a wide range of valuable experience with different
-          technologies. My preferred Tech Stack is the following:
-        </motion.p>
+          <button
+            type="button"
+            onClick={() => setLayout("matrix")}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
+              layout === "matrix"
+                ? "bg-gengar text-white shadow-sm"
+                : "text-secondary hover:text-white-100"
+            }`}
+          >
+            <LayoutGrid className="w-3.5 h-3.5" />
+            Matrix
+          </button>
+          <button
+            type="button"
+            onClick={() => setLayout("list")}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
+              layout === "list"
+                ? "bg-gengar text-white shadow-sm"
+                : "text-secondary hover:text-white-100"
+            }`}
+          >
+            <List className="w-3.5 h-3.5" />
+            List
+          </button>
+        </div>
       </div>
-      <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        {technologies.map((technology, index) => (
-          <TechCardItem
-            key={`technology-${index}`}
-            index={index}
-            {...technology}
-          />
+
+      <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {groups.map((group) => (
+          <div
+            key={group.title}
+            className="bg-surface rounded-2xl p-6 border border-white/[0.07] flex flex-col"
+          >
+            <div className="pb-4 border-b border-white/[0.07]">
+              <h3 className="text-white-100 font-semibold text-[17px] tracking-tight">
+                {group.title}
+              </h3>
+              <p className="text-secondary text-[13px] mt-1">
+                {group.subtitle}
+              </p>
+            </div>
+
+            {layout === "matrix" ? (
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {group.items.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-primary/80 border border-white/[0.07] hover:border-gengar-soft/40 transition-colors"
+                  >
+                    <div className="w-6 h-6 rounded-md bg-white/95 p-0.5 flex items-center justify-center shrink-0">
+                      <img
+                        src={tech.icon}
+                        alt={tech.name}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <span className="text-white-100 text-[13.5px] font-medium">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ul className="mt-5 flex flex-col gap-3">
+                {group.items.map((tech) => (
+                  <li key={tech.name} className="flex items-center gap-2.5 py-0.5">
+                    <div className="w-6 h-6 rounded-md bg-white/95 p-0.5 flex items-center justify-center shrink-0">
+                      <img
+                        src={tech.icon}
+                        alt={tech.name}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <span className="text-white-100 text-[13.5px] font-medium">
+                      {tech.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         ))}
       </div>
     </>
   );
 };
 
-export default SectionWrapper(Tech, "tech");
+export default SectionWrapper(Tech, "tech", "bg-primary");
