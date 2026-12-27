@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { LayoutGrid, List } from "lucide-react";
 import { SectionWrapper } from "../hoc";
@@ -73,7 +74,7 @@ const Tech = () => {
           <button
             type="button"
             onClick={() => setLayout("matrix")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
               layout === "matrix"
                 ? "bg-gengar text-white shadow-sm"
                 : "text-secondary hover:text-white-100"
@@ -85,7 +86,7 @@ const Tech = () => {
           <button
             type="button"
             onClick={() => setLayout("list")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
               layout === "list"
                 ? "bg-gengar text-white shadow-sm"
                 : "text-secondary hover:text-white-100"
@@ -112,44 +113,63 @@ const Tech = () => {
               </p>
             </div>
 
-            {layout === "matrix" ? (
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                {group.items.map((tech) => (
-                  <div
-                    key={tech.name}
-                    className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-primary/80 border border-white/[0.07] hover:border-gengar-soft/40 transition-colors"
-                  >
-                    <div className="w-6 h-6 rounded-md bg-white/[0.04] p-1 flex items-center justify-center shrink-0">
-                      <img
-                        src={tech.icon}
-                        alt={tech.name}
-                        className="w-full h-full object-contain"
-                      />
+            <AnimatePresence mode="wait" initial={false}>
+              {layout === "matrix" ? (
+                <motion.div
+                  key="matrix"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.14, ease: "easeOut" }}
+                  className="mt-5 flex flex-wrap gap-2.5"
+                >
+                  {group.items.map((tech) => (
+                    <div
+                      key={tech.name}
+                      className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-primary/80 border border-white/[0.07] hover:border-gengar-soft/40 transition-colors"
+                    >
+                      <div className="w-6 h-6 rounded-md bg-white/[0.04] p-1 flex items-center justify-center shrink-0">
+                        <img
+                          src={tech.icon}
+                          alt={tech.name}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <span className="text-white-100 text-[13.5px] font-medium">
+                        {tech.name}
+                      </span>
                     </div>
-                    <span className="text-white-100 text-[13.5px] font-medium">
-                      {tech.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <ul className="mt-5 flex flex-col gap-3">
-                {group.items.map((tech) => (
-                  <li key={tech.name} className="flex items-center gap-2.5 py-0.5">
-                    <div className="w-6 h-6 rounded-md bg-white/[0.04] p-1 flex items-center justify-center shrink-0">
-                      <img
-                        src={tech.icon}
-                        alt={tech.name}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <span className="text-white-100 text-[13.5px] font-medium">
-                      {tech.name}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
+                  ))}
+                </motion.div>
+              ) : (
+                <motion.ul
+                  key="list"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.14, ease: "easeOut" }}
+                  className="mt-5 flex flex-col gap-3"
+                >
+                  {group.items.map((tech) => (
+                    <li
+                      key={tech.name}
+                      className="flex items-center gap-2.5 py-0.5"
+                    >
+                      <div className="w-6 h-6 rounded-md bg-white/[0.04] p-1 flex items-center justify-center shrink-0">
+                        <img
+                          src={tech.icon}
+                          alt={tech.name}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <span className="text-white-100 text-[13.5px] font-medium">
+                        {tech.name}
+                      </span>
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
+            </AnimatePresence>
           </div>
         ))}
       </div>

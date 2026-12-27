@@ -287,7 +287,7 @@ const Works = () => {
               key={filter}
               type="button"
               onClick={() => handleFilterChange(filter)}
-              className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-all ${
+              className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
                 activeFilter === filter
                   ? "bg-gengar text-white shadow-sm"
                   : "text-secondary hover:text-white-100"
@@ -299,15 +299,24 @@ const Works = () => {
         </div>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-7">
-        {visibleProjects.map((project) => (
-          <ProjectCard
-            key={project.name}
-            project={project}
-            onSelect={setSelectedProject}
-          />
-        ))}
-      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`${activeFilter}-${showAll}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.14, ease: "easeOut" }}
+          className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-7"
+        >
+          {visibleProjects.map((project) => (
+            <ProjectCard
+              key={project.name}
+              project={project}
+              onSelect={setSelectedProject}
+            />
+          ))}
+        </motion.div>
+      </AnimatePresence>
 
       {canToggleMore && (
         <div className="mt-10 flex justify-center">
