@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { styles } from "@/style";
 import { me } from "@/assets";
 
@@ -27,6 +28,15 @@ const Navbar = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!toggle) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setToggle(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [toggle]);
 
   useEffect(() => {
     const ratios = new Map();
@@ -70,7 +80,6 @@ const Navbar = () => {
       }
     });
 
-    // Re-check once lazy sections mount
     const retryTimer = setTimeout(() => {
       links.forEach(({ id }) => {
         const el = document.getElementById(id);
@@ -88,72 +97,41 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header
-      className={`${styles.paddingX} fixed top-0 inset-x-0 z-30 transition-all duration-200 ${
-        scrolled
-          ? "bg-primary/85 backdrop-blur-xl border-b border-white/[0.08]"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto h-16 flex items-center justify-between">
-        <Link
-          to="/"
-          className="flex items-center gap-3"
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img
-            src={me}
-            alt="Daniel Alvarez"
-            className="w-7 h-7 object-cover rounded-full ring-1 ring-white/20"
-          />
-          <span className="text-white-100 text-[15px] font-medium tracking-tight">
-            Daniel Alvarez
-          </span>
-        </Link>
+    <>
+      <header
+        className={`${styles.paddingX} fixed top-0 inset-x-0 z-40 transition-all duration-200 ${
+          scrolled || toggle
+            ? "bg-primary/85 backdrop-blur-xl border-b border-white/[0.08]"
+            : "bg-transparent"
+        }`}
+      >
+        <nav className="max-w-6xl mx-auto h-16 flex items-center justify-between">
+          <Link
+            to="/"
+            className="flex items-center gap-3"
+            onClick={() => {
+              setActive("");
+              setToggle(false);
+              window.scrollTo(0, 0);
+            }}
+          >
+            <img
+              src={me}
+              alt="Daniel Alvarez"
+              className="w-7 h-7 object-cover rounded-full ring-1 ring-white/20"
+            />
+            <span className="text-white-100 text-[15px] font-medium tracking-tight">
+              Daniel Alvarez
+            </span>
+          </Link>
 
-        <ul className="hidden sm:flex items-center gap-7 list-none">
-          {links.map((nav) => (
-            <li key={nav.id}>
-              <a
-                href={`#${nav.id}`}
-                onClick={() => setActive(nav.title)}
-                className={`text-[14px] transition-colors ${
-                  active === nav.title
-                    ? "text-white-100 font-medium"
-                    : "text-secondary hover:text-white-100"
-                }`}
-              >
-                {nav.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <button
-          type="button"
-          onClick={() => setToggle(!toggle)}
-          aria-label="Toggle menu"
-          className="sm:hidden p-1.5 text-white-100"
-        >
-          {toggle ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </nav>
-
-      {toggle && (
-        <div className="sm:hidden pb-5 pt-2 border-t border-white/[0.08] bg-primary/95 backdrop-blur-xl">
-          <ul className="list-none flex flex-col gap-3">
+          <ul className="hidden sm:flex items-center gap-7 list-none">
             {links.map((nav) => (
               <li key={nav.id}>
                 <a
                   href={`#${nav.id}`}
-                  onClick={() => {
-                    setToggle(false);
-                    setActive(nav.title);
-                  }}
-                  className={`block py-1 text-[15px] ${
+                  onClick={() => setActive(nav.title)}
+                  className={`text-[14px] transition-colors ${
                     active === nav.title
                       ? "text-white-100 font-medium"
                       : "text-secondary hover:text-white-100"
@@ -164,9 +142,76 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-        </div>
-      )}
-    </header>
+
+          <button
+            type="button"
+            onClick={() => setToggle((prev) => !prev)}
+            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-expanded={toggle}
+            className="sm:hidden w-9 h-9 rounded-full bg-surface/90 border border-white/10 flex items-center justify-center text-white-100 hover:border-gengar-soft/40 transition-colors"
+          >
+            {toggle ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </nav>
+      </header>
+
+      <AnimatePresence>
+        {toggle && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              onClick={() => setToggle(false)}
+              className="sm:hidden fixed inset-0 z-30 bg-black/55 backdrop-blur-sm"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="sm:hidden fixed top-[72px] inset-x-4 z-40 rounded-2xl bg-surface/95 backdrop-blur-2xl border border-white/[0.1] shadow-2xl p-2"
+            >
+              <ul className="list-none flex flex-col divide-y divide-white/[0.06]">
+                {links.map((nav) => {
+                  const isActive = active === nav.title;
+                  return (
+                    <li key={nav.id}>
+                      <a
+                        href={`#${nav.id}`}
+                        onClick={() => {
+                          setToggle(false);
+                          setActive(nav.title);
+                        }}
+                        className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-[15px] transition-colors ${
+                          isActive
+                            ? "bg-gengar/15 text-white-100 font-medium"
+                            : "text-secondary hover:text-white-100 hover:bg-white/[0.04]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          {isActive && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-gengar-soft" />
+                          )}
+                          {nav.title}
+                        </span>
+                        <ChevronRight
+                          className={`w-4 h-4 ${
+                            isActive ? "text-gengar-soft" : "text-secondary/50"
+                          }`}
+                        />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
