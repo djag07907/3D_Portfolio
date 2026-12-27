@@ -1,4 +1,4 @@
-import EarthCanvas from "./Earth";
-import StarsCanvas from "./Stars";
+import EarthCanvas from "@/components/canvas/Earth";
+import StarsCanvas from "@/components/canvas/Stars";
 
 export { EarthCanvas, StarsCanvas };

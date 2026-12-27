@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { styles } from "../style";
-import { me } from "../assets";
+import { styles } from "@/style";
+import { me } from "@/assets";
 
 const links = [
   { id: "projects", title: "Work" },

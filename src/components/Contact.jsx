@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
 import { ArrowUpRight, Check, Send, X } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./SocialIcons";
-import { styles } from "../style";
-import { SectionWrapper } from "../hoc";
+import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
+import { styles } from "@/style";
+import { SectionWrapper } from "@/hoc";
 
 const GITHUB_URL = "https://github.com/djag07907";
 const LINKEDIN_URL = "https://www.linkedin.com/in/djag-dev";

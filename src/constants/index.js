@@ -77,7 +77,7 @@ import {
   link,
   vaeltryx,
   vaeltryx_lp,
-} from "../assets";
+} from "@/assets";
 
 // import { webanimation, mobileanimation, uxui, seo } from "../assets/animations";
 

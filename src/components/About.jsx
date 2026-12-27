@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
-import { styles } from "../style";
-import { SectionWrapper } from "../hoc";
+import { styles } from "@/style";
+import { SectionWrapper } from "@/hoc";
 
 const disciplines = [
   {

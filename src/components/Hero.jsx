@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { styles } from "../style";
-import DownloadCVButton from "./CV";
+import { styles } from "@/style";
+import DownloadCVButton from "@/components/CV";
 
 const Hero = () => {
   return (

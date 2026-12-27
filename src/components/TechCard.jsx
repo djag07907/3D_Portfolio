@@ -7,12 +7,12 @@
 // ------------------------------------------------------------------ -->
 
 // import { Card, CardContent, CardMedia, Typography } from "@material-ui/core";
-import { technologies } from "../constants";
-import { SectionWrapper } from "../hoc";
+import { technologies } from "@/constants";
+import { SectionWrapper } from "@/hoc";
 import { motion } from "framer-motion";
-import { fadeIn, textVariant } from "../utils/motion";
-import { styles } from "../style";
-import OptimizedTilt from "./OptimizedTilt";
+import { fadeIn, textVariant } from "@/utils/motion";
+import { styles } from "@/style";
+import OptimizedTilt from "@/components/OptimizedTilt";
 import { Helmet } from "react-helmet-async";
 
 const TechCard = ({ index, name, icon, detail }) => {

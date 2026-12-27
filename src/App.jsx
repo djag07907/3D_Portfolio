@@ -1,14 +1,14 @@
 import { BrowserRouter } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
-import { Navbar, Hero, JSONLD } from "./components";
+import { Navbar, Hero, JSONLD } from "@/components";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import "./performance-monitor.js";
+import "@/performance-monitor.js";
 
-const Works = lazy(() => import("./components/Works.jsx"));
-const About = lazy(() => import("./components/About.jsx"));
-const Experience = lazy(() => import("./components/Experience.jsx"));
-const Tech = lazy(() => import("./components/Tech.jsx"));
-const Contact = lazy(() => import("./components/Contact.jsx"));
+const Works = lazy(() => import("@/components/Works.jsx"));
+const About = lazy(() => import("@/components/About.jsx"));
+const Experience = lazy(() => import("@/components/Experience.jsx"));
+const Tech = lazy(() => import("@/components/Tech.jsx"));
+const Contact = lazy(() => import("@/components/Contact.jsx"));
 
 const LoadingFallback = () => (
   <div className="min-h-[160px] flex items-center justify-center">

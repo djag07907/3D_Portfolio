@@ -10,7 +10,7 @@ import { Suspense, memo } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 
-import CanvasLoader from "../Loader";
+import CanvasLoader from "@/components/Loader";
 
 // Preload the model to avoid loading delay
 useGLTF.preload("./planet/scene.gltf");

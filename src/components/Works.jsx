@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronUp, X } from "lucide-react";
-import { GithubIcon } from "./SocialIcons";
+import { GithubIcon } from "@/components/SocialIcons";
 import { Helmet } from "react-helmet-async";
-import { styles } from "../style";
-import { SectionWrapper } from "../hoc";
-import { curatedProjectNames, projects } from "../constants";
+import { styles } from "@/style";
+import { SectionWrapper } from "@/hoc";
+import { curatedProjectNames, projects } from "@/constants";
 
 const CURATED_LIMIT = 6;
 const PREFERRED_CATEGORY_ORDER = [

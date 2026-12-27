@@ -2,9 +2,9 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { LayoutGrid, List } from "lucide-react";
-import { SectionWrapper } from "../hoc";
-import { technologies } from "../constants";
-import { styles } from "../style";
+import { SectionWrapper } from "@/hoc";
+import { technologies } from "@/constants";
+import { styles } from "@/style";
 
 const categories = [
   {

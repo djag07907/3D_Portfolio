@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
-import { styles } from "../style";
-import { experiences } from "../constants";
-import { SectionWrapper } from "../hoc";
+import { styles } from "@/style";
+import { experiences } from "@/constants";
+import { SectionWrapper } from "@/hoc";
 
 const Experience = () => {
   return (

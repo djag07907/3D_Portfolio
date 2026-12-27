@@ -1,12 +1,12 @@
-import { EarthCanvas, StarsCanvas } from "./canvas";
-import Hero from "./Hero";
-import Navbar from "./Navbar";
-import About from "./About";
-import Tech from "./Tech";
-import Experience from "./Experience";
-import Works from "./Works";
-import Contact from "./Contact";
-import JSONLD from "./JSONLD";
+import { EarthCanvas, StarsCanvas } from "@/components/canvas";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+import About from "@/components/About";
+import Tech from "@/components/Tech";
+import Experience from "@/components/Experience";
+import Works from "@/components/Works";
+import Contact from "@/components/Contact";
+import JSONLD from "@/components/JSONLD";
 
 export {
   Hero,
