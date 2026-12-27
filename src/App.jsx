@@ -42,7 +42,8 @@ const App = () => {
           <JSONLD />
           <Helmet>
             <title>
-              Daniel Alvarez — Digital Partner &amp; Full Stack Software Engineer
+              Daniel Alvarez — Digital Partner &amp; Full Stack Software
+              Engineer
             </title>
             <meta
               name="description"

@@ -15,7 +15,7 @@ const Experience = () => {
         <div className="lg:col-span-4">
           <h2 className={styles.sectionHeadText}>Experience</h2>
           <p className={`${styles.sectionSubText} mt-2`}>
-            5+ years shipping software across agencies, startups, and product
+            6+ years shipping software across agencies, startups, and product
             teams.
           </p>
         </div>

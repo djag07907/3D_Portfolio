@@ -9,7 +9,13 @@ import { SectionWrapper } from "../hoc";
 import { curatedProjectNames, projects } from "../constants";
 
 const CURATED_LIMIT = 6;
-const PREFERRED_CATEGORY_ORDER = ["Full-Stack", "Web", "Mobile", "Backend", "Design"];
+const PREFERRED_CATEGORY_ORDER = [
+  "Full-Stack",
+  "Web",
+  "Mobile",
+  "Backend",
+  "Design",
+];
 
 const isRealGithubRepoUrl = (url) => {
   if (typeof url !== "string") return false;
@@ -17,7 +23,8 @@ const isRealGithubRepoUrl = (url) => {
     const parsed = new URL(url.trim());
     const segments = parsed.pathname.split("/").filter(Boolean);
     return (
-      (parsed.hostname === "github.com" || parsed.hostname === "www.github.com") &&
+      (parsed.hostname === "github.com" ||
+        parsed.hostname === "www.github.com") &&
       segments.length >= 2
     );
   } catch {
@@ -52,14 +59,16 @@ const getProjectCategories = (project) => {
 
   if (
     tagNames.some((t) =>
-      ["flutter", "reactnative", "react-native", "kotlin", "mobile"].includes(t)
+      ["flutter", "reactnative", "react-native", "kotlin", "mobile"].includes(
+        t,
+      ),
     )
   ) {
     return ["Mobile"];
   }
   if (
     tagNames.some((t) =>
-      ["figma", "ux/ui", "ui/ux", "design", "wordpress"].includes(t)
+      ["figma", "ux/ui", "ui/ux", "design", "wordpress"].includes(t),
     ) ||
     text.includes("landing") ||
     text.includes("design")
@@ -68,7 +77,7 @@ const getProjectCategories = (project) => {
   }
   if (
     tagNames.some((t) =>
-      ["nestjs", "nest.js", "express", "graphql", "microservices"].includes(t)
+      ["nestjs", "nest.js", "express", "graphql", "microservices"].includes(t),
     )
   ) {
     return ["Backend"];
@@ -217,10 +226,12 @@ const Works = () => {
 
   const matchingProjects = useMemo(() => {
     if (activeFilter === "All") {
-      return showAll ? orderedProjects : orderedProjects.slice(0, CURATED_LIMIT);
+      return showAll
+        ? orderedProjects
+        : orderedProjects.slice(0, CURATED_LIMIT);
     }
     return orderedProjects.filter((p) =>
-      getProjectCategories(p).includes(activeFilter)
+      getProjectCategories(p).includes(activeFilter),
     );
   }, [activeFilter, orderedProjects, showAll]);
 
@@ -441,7 +452,7 @@ const Works = () => {
             </motion.div>
           )}
         </AnimatePresence>,
-        document.body
+        document.body,
       )}
     </>
   );

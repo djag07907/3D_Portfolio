@@ -5,19 +5,23 @@ import { SectionWrapper } from "../hoc";
 const disciplines = [
   {
     name: "Web Applications",
-    detail: "React, Next.js, Angular, Node.js, and Nest.js built for speed and scale.",
+    detail:
+      "React, Next.js, Angular, Node.js, and Nest.js built for speed and scale.",
   },
   {
     name: "Mobile Apps",
-    detail: "Cross-platform iOS and Android products with Flutter and React Native.",
+    detail:
+      "Cross-platform iOS and Android products with Flutter and React Native.",
   },
   {
     name: "UX/UI & Product Design",
-    detail: "Clean interfaces, Figma design systems, and thoughtful user flows.",
+    detail:
+      "Clean interfaces, Figma design systems, and thoughtful user flows.",
   },
   {
     name: "Software Consultancy",
-    detail: "Pre-code discovery, architecture reviews, and pragmatic product scoping.",
+    detail:
+      "Pre-code discovery, architecture reviews, and pragmatic product scoping.",
   },
 ];
 
@@ -41,14 +45,14 @@ const About = () => {
           <div className="space-y-4 text-secondary text-[16px] sm:text-[17px] leading-[1.7]">
             <p>
               Most businesses don&apos;t need more software—they need the{" "}
-              <span className="text-white-100 font-medium">right software</span>.
-              That&apos;s the perspective I bring as a Digital Partner and
+              <span className="text-white-100 font-medium">right software</span>
+              . That&apos;s the perspective I bring as a Digital Partner and
               Full-Stack Software Engineer. I bridge technical execution and
               business goals, helping teams design, build, and scale products
               that support real growth.
             </p>
             <p>
-              With over five years of professional experience, I work with
+              With over six years of professional experience, I work with
               startups and established teams alike. The best conversations
               happen before coding starts—aligning priorities and making sure
               we&apos;re solving the right problem.

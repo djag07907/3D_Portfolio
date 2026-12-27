@@ -33,7 +33,10 @@ const Navbar = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          ratios.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0,
+          );
         });
 
         if (window.scrollY < 120) return;
@@ -55,7 +58,7 @@ const Navbar = () => {
       {
         rootMargin: "-20% 0px -45% 0px",
         threshold: [0, 0.15, 0.35, 0.6],
-      }
+      },
     );
 
     const observed = [];

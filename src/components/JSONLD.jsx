@@ -14,7 +14,7 @@ const JSONLD = () => {
           url: "https://danielalvarez-dev.com/",
           sameAs: ["https://www.linkedin.com/in/djag-dev"],
           description:
-            "Digital Partner & Full Stack Software Engineer with over five years of experience building web and mobile applications.",
+            "Digital Partner & Full Stack Software Engineer with over six years of experience building web and mobile applications.",
           knowsAbout: [
             "Software Engineering",
             "Web Development",
