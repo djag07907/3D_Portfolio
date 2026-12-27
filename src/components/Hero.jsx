@@ -25,7 +25,8 @@ const Hero = () => {
           </p>
 
           <p className="mt-6 text-[14px] text-secondary/85 italic border-l-2 border-gengar-bright/70 pl-3.5">
-            &ldquo;How you do anything is how you do everything.&rdquo;
+            &ldquo;Crafting solutions that matter — because how you do anything
+            is how you do everything.&rdquo;
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3.5">
