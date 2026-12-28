@@ -135,6 +135,18 @@
         color: #F5F4F8;
       }
 
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
       /* Hero section critical styles */
       .hero-section {
         position: relative;
@@ -207,7 +219,7 @@
 
   <body>
     <div id="root">
-      <main>
+      <main class="sr-only">
         <h1>Daniel Alvarez — Full-Stack Software Engineer &amp; Digital Partner</h1>
         <p>I build web and mobile software for startups and growing businesses—from early product design and
           architecture to production launch.</p>
