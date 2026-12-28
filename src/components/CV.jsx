@@ -1,6 +1,9 @@
 import { Download } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 function DownloadCVButton() {
+  const { t } = useLanguage();
+
   const downloadCV = () => {
     const link = document.createElement("a");
     link.href = "./cv/CV_DANIEL_ALVAREZ_2026.pdf";
@@ -17,7 +20,7 @@ function DownloadCVButton() {
       className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/15 hover:border-white/30 text-secondary hover:text-white-100 text-[14px] font-medium transition-colors"
     >
       <Download className="w-4 h-4" />
-      CV
+      {t("hero.cv")}
     </button>
   );
 }

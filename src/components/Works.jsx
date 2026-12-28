@@ -7,6 +7,7 @@ import { Helmet } from "react-helmet-async";
 import { styles } from "@/style";
 import { SectionWrapper } from "@/hoc";
 import { curatedProjectNames, projects } from "@/constants";
+import { useLanguage } from "@/context/LanguageContext";
 
 const CURATED_LIMIT = 6;
 const PREFERRED_CATEGORY_ORDER = [
@@ -41,11 +42,6 @@ const getRealGithubUrl = (project) => {
   return null;
 };
 
-/**
- * Returns the category list for a project.
- * Supports explicit `project.categories` (array) or `project.category` (string),
- * with automatic tag-based fallback so new categories appear dynamically.
- */
 const getProjectCategories = (project) => {
   if (Array.isArray(project.categories) && project.categories.length > 0) {
     return project.categories;
@@ -115,10 +111,14 @@ const getOrderedProjects = (allProjects) => {
   return ordered;
 };
 
-const ProjectCard = ({ project, onSelect }) => {
+const ProjectCard = ({ project, onSelect, t, dict }) => {
   const visibleTags = project.tags.slice(0, 4);
   const remainingTagsCount = Math.max(0, project.tags.length - 4);
   const primaryCategory = getProjectCategories(project)[0];
+  const categoryLabel =
+    dict.works.categories?.[primaryCategory] || primaryCategory;
+  const description =
+    dict.works.projects?.[project.name] || project.description;
   const githubUrl = getRealGithubUrl(project);
   const liveUrl =
     project.source_code_link && !isRealGithubRepoUrl(project.source_code_link)
@@ -145,7 +145,7 @@ const ProjectCard = ({ project, onSelect }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                aria-label={`${project.name} GitHub repository`}
+                aria-label={`${project.name} GitHub`}
                 className="w-9 h-9 rounded-full bg-primary/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white-100 hover:bg-gengar hover:border-gengar transition-colors"
               >
                 <GithubIcon className="w-4 h-4" />
@@ -157,7 +157,7 @@ const ProjectCard = ({ project, onSelect }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                aria-label={`Open ${project.name}`}
+                aria-label={project.name}
                 className="w-9 h-9 rounded-full bg-primary/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white-100 hover:bg-gengar hover:border-gengar transition-colors"
               >
                 <ArrowUpRight className="w-4 h-4" />
@@ -174,12 +174,12 @@ const ProjectCard = ({ project, onSelect }) => {
               {project.name}
             </h3>
             <span className="text-[12px] font-medium text-gengar-soft bg-gengar/15 px-2.5 py-0.5 rounded-full shrink-0">
-              {primaryCategory}
+              {categoryLabel}
             </span>
           </div>
 
           <p className="mt-2 text-secondary text-[14.5px] leading-relaxed line-clamp-2">
-            {project.description}
+            {description}
           </p>
         </div>
 
@@ -194,7 +194,7 @@ const ProjectCard = ({ project, onSelect }) => {
           ))}
           {remainingTagsCount > 0 && (
             <span className="px-2.5 py-0.5 rounded-md bg-gengar/10 border border-gengar/25 text-[12px] text-gengar-soft font-medium">
-              +{remainingTagsCount} more
+              {t("works.moreTags", { count: remainingTagsCount })}
             </span>
           )}
         </div>
@@ -204,6 +204,7 @@ const ProjectCard = ({ project, onSelect }) => {
 };
 
 const Works = () => {
+  const { t, dict } = useLanguage();
   const [activeFilter, setActiveFilter] = useState("All");
   const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -274,21 +275,27 @@ const Works = () => {
       ? selectedProject.source_code_link
       : null;
 
+  const selectedPrimaryCategory = selectedProject
+    ? getProjectCategories(selectedProject)[0]
+    : "";
+  const selectedCategoryLabel =
+    dict.works.categories?.[selectedPrimaryCategory] || selectedPrimaryCategory;
+  const selectedDescription = selectedProject
+    ? dict.works.projects?.[selectedProject.name] || selectedProject.description
+    : "";
+
   return (
     <>
       <Helmet>
-        <title>Daniel Alvarez — Work</title>
-        <meta
-          name="description"
-          content="Selected web, mobile, and UX/UI engineering projects by Daniel Alvarez."
-        />
+        <title>Daniel Alvarez — {t("works.title")}</title>
+        <meta name="description" content={t("works.subtitle")} />
       </Helmet>
 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
-          <h2 className={styles.sectionHeadText}>Selected Work</h2>
+          <h2 className={styles.sectionHeadText}>{t("works.title")}</h2>
           <p className={`${styles.sectionSubText} mt-2 max-w-xl`}>
-            Products and platforms I&apos;ve designed, architected, and shipped.
+            {t("works.subtitle")}
           </p>
         </div>
 
@@ -304,7 +311,7 @@ const Works = () => {
                   : "text-secondary hover:text-white-100"
               }`}
             >
-              {filter}
+              {dict.works.categories?.[filter] || filter}
             </button>
           ))}
         </div>
@@ -324,6 +331,8 @@ const Works = () => {
               key={project.name}
               project={project}
               onSelect={setSelectedProject}
+              t={t}
+              dict={dict}
             />
           ))}
         </motion.div>
@@ -338,12 +347,12 @@ const Works = () => {
           >
             {showAll ? (
               <>
-                Show curated {CURATED_LIMIT}
+                {t("works.showCurated", { count: CURATED_LIMIT })}
                 <ChevronUp className="w-4 h-4 text-secondary" />
               </>
             ) : (
               <>
-                Show all {totalForFilter} projects
+                {t("works.showAll", { count: totalForFilter })}
                 <ChevronDown className="w-4 h-4 text-gengar-soft" />
               </>
             )}
@@ -381,7 +390,7 @@ const Works = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    aria-label="Close modal"
+                    aria-label={t("works.close")}
                     className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-primary/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white-100 hover:bg-surface-elevated"
                   >
                     <X className="w-4 h-4" />
@@ -397,12 +406,12 @@ const Works = () => {
                       {selectedProject.name}
                     </h3>
                     <span className="text-xs font-medium text-gengar-soft bg-gengar/15 px-2.5 py-1 rounded-full">
-                      {getProjectCategories(selectedProject)[0]}
+                      {selectedCategoryLabel}
                     </span>
                   </div>
 
                   <p className="mt-4 text-secondary text-[15px] leading-relaxed">
-                    {selectedProject.description}
+                    {selectedDescription}
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
@@ -422,7 +431,7 @@ const Works = () => {
                       onClick={() => setSelectedProject(null)}
                       className="px-5 py-2.5 rounded-full border border-white/10 text-secondary hover:text-white-100 text-sm font-medium"
                     >
-                      Close
+                      {t("works.close")}
                     </button>
                     {selectedGithubUrl && (
                       <a
@@ -432,7 +441,7 @@ const Works = () => {
                         className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/15 hover:border-gengar-soft/50 text-white-100 text-sm font-medium transition-colors"
                       >
                         <GithubIcon className="w-4 h-4" />
-                        GitHub
+                        {t("works.github")}
                       </a>
                     )}
                     {selectedLiveUrl && (
@@ -442,7 +451,7 @@ const Works = () => {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-gengar hover:bg-gengar-bright text-white text-sm font-medium transition-colors"
                       >
-                        Visit project
+                        {t("works.visitProject")}
                         <ArrowUpRight className="w-4 h-4" />
                       </a>
                     )}

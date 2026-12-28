@@ -2,6 +2,7 @@ import { BrowserRouter } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
 import { Navbar, Hero, JSONLD } from "@/components";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { useLanguage } from "@/context/LanguageContext";
 import "@/performance-monitor.js";
 
 const Works = lazy(() => import("@/components/Works.jsx"));
@@ -17,6 +18,8 @@ const LoadingFallback = () => (
 );
 
 const App = () => {
+  const { t } = useLanguage();
+
   useEffect(() => {
     const gaId = import.meta.env.VITE_GA_ID;
     if (gaId) {
@@ -41,14 +44,8 @@ const App = () => {
         <div className="relative z-0 bg-primary min-h-screen text-white-100">
           <JSONLD />
           <Helmet>
-            <title>
-              Daniel Alvarez — Digital Partner &amp; Full Stack Software
-              Engineer
-            </title>
-            <meta
-              name="description"
-              content="Portfolio of Daniel Alvarez, Digital Partner & Full Stack Software Engineer."
-            />
+            <title>{t("meta.title")}</title>
+            <meta name="description" content={t("meta.description")} />
           </Helmet>
 
           <Navbar />
@@ -78,7 +75,7 @@ const App = () => {
           <footer className="bg-primary border-t border-white/[0.08] text-secondary">
             <div className="py-8 px-6 sm:px-10 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
               <p>© {new Date().getFullYear()} Daniel Alvarez</p>
-              <p>Digital Partner &amp; Full-Stack Software Engineer</p>
+              <p>{t("footer.role")}</p>
             </div>
           </footer>
         </div>

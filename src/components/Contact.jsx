@@ -5,11 +5,13 @@ import { ArrowUpRight, Check, Send, X } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 import { styles } from "@/style";
 import { SectionWrapper } from "@/hoc";
+import { useLanguage } from "@/context/LanguageContext";
 
 const GITHUB_URL = "https://github.com/djag07907";
 const LINKEDIN_URL = "https://www.linkedin.com/in/djag-dev";
 
 const Contact = () => {
+  const { t } = useLanguage();
   const formRef = useRef();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
@@ -47,13 +49,13 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const errors = {};
-    if (!form.name.trim()) errors.name = "Please enter your name.";
+    if (!form.name.trim()) errors.name = "contact.errors.nameRequired";
     if (!form.email.trim()) {
-      errors.email = "Please enter your email.";
+      errors.email = "contact.errors.emailRequired";
     } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-      errors.email = "Please enter a valid email address.";
+      errors.email = "contact.errors.emailInvalid";
     }
-    if (!form.message.trim()) errors.message = "Please enter your message.";
+    if (!form.message.trim()) errors.message = "contact.errors.messageRequired";
 
     if (Object.keys(errors).length > 0) {
       setValidationErrors(errors);
@@ -107,17 +109,17 @@ const Contact = () => {
                 <Check className="w-5 h-5" />
               </div>
               <h3 id="contact-success-title" className="text-lg font-semibold">
-                Message sent
+                {t("contact.success.title")}
               </h3>
               <p className="text-secondary text-sm mt-2 mb-6">
-                Thanks for reaching out. I&apos;ll reply as soon as possible.
+                {t("contact.success.body")}
               </p>
               <button
                 type="button"
                 onClick={() => setShowSuccessModal(false)}
                 className="w-full py-2.5 px-5 rounded-full bg-gengar hover:bg-gengar-bright text-white text-sm font-medium"
               >
-                Close
+                {t("contact.success.close")}
               </button>
             </div>
           </div>,
@@ -141,18 +143,17 @@ const Contact = () => {
                 <X className="w-5 h-5" />
               </div>
               <h3 id="contact-error-title" className="text-lg font-semibold">
-                Could not send
+                {t("contact.error.title")}
               </h3>
               <p className="text-secondary text-sm mt-2 mb-6">
-                Something went wrong sending your message. Please try again or
-                reach out via LinkedIn.
+                {t("contact.error.body")}
               </p>
               <button
                 type="button"
                 onClick={() => setShowErrorModal(false)}
                 className="w-full py-2.5 px-5 rounded-full border border-white/15 text-white-100 text-sm font-medium"
               >
-                Close
+                {t("contact.error.close")}
               </button>
             </div>
           </div>,
@@ -161,10 +162,9 @@ const Contact = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 text-white-100">
         <div className="lg:col-span-5">
-          <h2 className={styles.sectionHeadText}>Contact</h2>
+          <h2 className={styles.sectionHeadText}>{t("contact.title")}</h2>
           <p className="mt-3 text-secondary text-[15px] leading-relaxed">
-            Have a product idea, need a technical partner, or want to discuss a
-            role? Send a note using the form or connect below.
+            {t("contact.subtitle")}
           </p>
 
           <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3">
@@ -200,38 +200,38 @@ const Contact = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label className="flex flex-col">
               <span className="text-white-100 text-[13px] font-medium mb-2">
-                Name
+                {t("contact.name")}
               </span>
               <input
                 type="text"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="Your name"
+                placeholder={t("contact.namePlaceholder")}
                 className="bg-primary border border-white/10 focus:border-gengar-soft py-3 px-4 placeholder:text-secondary/50 text-white-100 rounded-xl outline-none text-sm transition-colors"
               />
               {validationErrors.name && (
                 <span className="text-gengar-eye text-xs mt-1.5">
-                  {validationErrors.name}
+                  {t(validationErrors.name)}
                 </span>
               )}
             </label>
 
             <label className="flex flex-col">
               <span className="text-white-100 text-[13px] font-medium mb-2">
-                Email
+                {t("contact.email")}
               </span>
               <input
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                placeholder="you@company.com"
+                placeholder={t("contact.emailPlaceholder")}
                 className="bg-primary border border-white/10 focus:border-gengar-soft py-3 px-4 placeholder:text-secondary/50 text-white-100 rounded-xl outline-none text-sm transition-colors"
               />
               {validationErrors.email && (
                 <span className="text-gengar-eye text-xs mt-1.5">
-                  {validationErrors.email}
+                  {t(validationErrors.email)}
                 </span>
               )}
             </label>
@@ -239,19 +239,19 @@ const Contact = () => {
 
           <label className="flex flex-col">
             <span className="text-white-100 text-[13px] font-medium mb-2">
-              Message
+              {t("contact.message")}
             </span>
             <textarea
               rows="5"
               name="message"
               value={form.message}
               onChange={handleChange}
-              placeholder="What are you building?"
+              placeholder={t("contact.messagePlaceholder")}
               className="bg-primary border border-white/10 focus:border-gengar-soft py-3 px-4 placeholder:text-secondary/50 text-white-100 rounded-xl outline-none text-sm transition-colors resize-none"
             />
             {validationErrors.message && (
               <span className="text-gengar-eye text-xs mt-1.5">
-                {validationErrors.message}
+                {t(validationErrors.message)}
               </span>
             )}
           </label>
@@ -262,7 +262,7 @@ const Contact = () => {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gengar hover:bg-gengar-bright disabled:opacity-60 text-white text-sm font-medium transition-colors shadow-lg shadow-gengar/25"
           >
             <Send className="w-3.5 h-3.5" />
-            {loading ? "Sending..." : "Send message"}
+            {loading ? t("contact.sending") : t("contact.send")}
           </button>
         </form>
       </div>

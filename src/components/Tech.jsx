@@ -5,11 +5,11 @@ import { LayoutGrid, List } from "lucide-react";
 import { SectionWrapper } from "@/hoc";
 import { technologies } from "@/constants";
 import { styles } from "@/style";
+import { useLanguage } from "@/context/LanguageContext";
 
 const categories = [
   {
-    title: "Frontend & Mobile",
-    subtitle: "Interfaces, cross-platform apps & interactive experiences",
+    key: "frontend",
     match: [
       "React.js",
       "TypeScript",
@@ -21,8 +21,7 @@ const categories = [
     ],
   },
   {
-    title: "Backend & Data",
-    subtitle: "APIs, databases, real-time sync & scalable services",
+    key: "backend",
     match: [
       "Node.js",
       "Nest.js",
@@ -34,41 +33,40 @@ const categories = [
     ],
   },
   {
-    title: "Design & Platforms",
-    subtitle: "Product design systems, prototyping & content platforms",
+    key: "design",
     match: ["Figma", "WordPress"],
   },
 ];
 
 const Tech = () => {
+  const { t } = useLanguage();
   const [layout, setLayout] = useState("matrix");
 
   const groups = categories.map((cat) => ({
-    ...cat,
-    items: technologies.filter((t) => cat.match.includes(t.name)),
+    key: cat.key,
+    title: t(`tech.categories.${cat.key}.title`),
+    subtitle: t(`tech.categories.${cat.key}.subtitle`),
+    items: technologies.filter((tech) => cat.match.includes(tech.name)),
   }));
 
   return (
     <>
       <Helmet>
-        <title>Daniel Alvarez — Tech Stack</title>
-        <meta
-          name="description"
-          content="Technologies Daniel Alvarez uses across web, mobile, and backend engineering."
-        />
+        <title>Daniel Alvarez — {t("tech.title")}</title>
+        <meta name="description" content={t("tech.subtitle")} />
       </Helmet>
 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
-          <h2 className={styles.sectionHeadText}>Tech Stack</h2>
+          <h2 className={styles.sectionHeadText}>{t("tech.title")}</h2>
           <p className={`${styles.sectionSubText} mt-2`}>
-            Tools I use daily in production.
+            {t("tech.subtitle")}
           </p>
         </div>
 
         <div
           role="group"
-          aria-label="Tech stack layout"
+          aria-label={t("tech.title")}
           className="flex items-center gap-1 bg-surface p-1 rounded-full border border-white/[0.08] w-fit"
         >
           <button
@@ -81,7 +79,7 @@ const Tech = () => {
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
-            Matrix
+            {t("tech.matrix")}
           </button>
           <button
             type="button"
@@ -93,7 +91,7 @@ const Tech = () => {
             }`}
           >
             <List className="w-3.5 h-3.5" />
-            List
+            {t("tech.list")}
           </button>
         </div>
       </div>
@@ -101,7 +99,7 @@ const Tech = () => {
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5">
         {groups.map((group) => (
           <div
-            key={group.title}
+            key={group.key}
             className="bg-surface rounded-2xl p-6 border border-white/[0.07] flex flex-col"
           >
             <div className="pb-4 border-b border-white/[0.07]">

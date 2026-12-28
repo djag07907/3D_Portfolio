@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Daniel Alvarez — Digital Partner & Full Stack Software Engineer",
+    "description": "Portfolio of Daniel Alvarez, Digital Partner & Full Stack Software Engineer."
+  },
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "experience": "Experience",
+    "stack": "Stack",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "hero": {
+    "role": "Full-Stack Software Engineer & Digital Partner",
+    "subtitle": "I build web and mobile software for startups and growing businesses—from early product design and architecture to production launch.",
+    "quote": "How you do anything is how you do everything.",
+    "getInTouch": "Get in touch",
+    "selectedWork": "Selected work",
+    "cv": "CV"
+  },
+  "works": {
+    "title": "Selected Work",
+    "subtitle": "Products and platforms I've designed, architected, and shipped.",
+    "showAll": "Show all {count} projects",
+    "showCurated": "Show curated {count}",
+    "moreTags": "+{count} more",
+    "close": "Close",
+    "github": "GitHub",
+    "visitProject": "Visit project",
+    "categories": {
+      "All": "All",
+      "Full-Stack": "Full-Stack",
+      "Web": "Web",
+      "Mobile": "Mobile",
+      "Backend": "Backend",
+      "Design": "Design"
+    },
+    "projects": {
+      "Vaeltryx Business Platform": "Flutter web platform with a Supabase backend—streamlining software projects, client licenses, and billing compliance. Serves as a central operational hub for digital partners and entrepreneurs, featuring a dark mode dashboard, Lottie animations, and automated invoicing with client-customized PDF rendering.",
+      "BUSCASA": "Full-stack real estate ecosystem—Flutter mobile app (iOS & Android), Next.js website, Angular backoffice, and Node.js backend with a Cybersource payment microservice. Connects property seekers with agents through intelligent geolocation search and secure transactions.",
+      "Pecunia - Personal Finance Manager": "Flutter web finance platform backed by Firebase—transforming spending habits through intelligent budgeting and visual analytics. Empowers users to achieve financial goals with multi-currency support, automated tracking, and actionable insights.",
+      "CODENAME: MUSHU-23": "Full-stack pet care platform—Flutter mobile app (iOS & Android), Next.js backoffice, and Supabase backend. Combines digital medical records, veterinary guidance, and subscription features with seamless appointment scheduling.",
+      "Vaeltryx Landing Page": "Next.js marketing website for the Vaeltryx platform—showcasing corporate services, project catalog previews, pricing details, and license registration options with interactive contact forms and fluid micro-animations.",
+      "Nova Aetherium": "Next.js web platform, Next.js backoffice, and Firebase backend built to modernize academic competitions and tech fairs. Eliminates manual judging bottlenecks with real-time scoring, automated workflows, and live leaderboards.",
+      "Developer Blog Platform": "Next.js web publication powered by a Strapi headless CMS backend for technical content creation and education. Streamlines blogging with syntax highlighting, version-controlled posts, and SEO optimization.",
+      "Email Signature Generator": "Next.js web tool that creates branded email signatures in minutes. Eliminates design complexity with selectable templates, real-time preview, and universal email client compatibility.",
+      "MASARI": "Enterprise fintech ecosystem—React Native app (iOS & Android), Ruby backend, and Ruby backoffice with Cybersource payments integrated. Enables digital wallet transfers, KYC-compliant onboarding, and transaction analytics.",
+      "SoAS Landing Page": "Next.js corporate website built to convert visitors into clients with engaging animations, fast load times, service showcases, and interactive contact flows.",
+      "Spot Mind-Mapping": "Pure React.js web application that turns ideas into structured mind maps instantly. Enhances brainstorming and project planning with intuitive node connections and persistent storage.",
+      "Tato Platform": "Native Kotlin Android app backed by Firebase—bridging skilled professionals and clients with job discovery, real-time messaging, geolocation matching, and secure bookings."
+    }
+  },
+  "about": {
+    "title": "About",
+    "p1Prefix": "Most businesses don't need more software—they need the ",
+    "p1Highlight": "right software",
+    "p1Suffix": ". That's the perspective I bring as a Digital Partner and Full-Stack Software Engineer. I bridge technical execution and business goals, helping teams design, build, and scale products that support real growth.",
+    "p2": "With over six years of professional experience, I work with startups and established teams alike. The best conversations happen before coding starts—aligning priorities and making sure we're solving the right problem.",
+    "disciplines": [
+      {
+        "name": "Web Applications",
+        "detail": "React, Next.js, Angular, Flutter, Node.js, and Nest.js built for speed and scale."
+      },
+      {
+        "name": "Mobile Apps",
+        "detail": "Cross-platform iOS and Android products with Flutter and React Native."
+      },
+      {
+        "name": "UX/UI & Product Design",
+        "detail": "Clean interfaces, Figma design systems, and thoughtful user flows."
+      },
+      {
+        "name": "Software Consultancy",
+        "detail": "Pre-code discovery, architecture reviews, and pragmatic product scoping."
+      }
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "subtitle": "5+ years shipping software across agencies, startups, and product teams.",
+    "items": [
+      {
+        "title": "Front-End Developer",
+        "company_name": "Tecnología Transaccional - Full Time office",
+        "date": "April 2024 - Present",
+        "points": [
+          "Designed and developed scalable web and cross-platform mobile applications using Flutter and Angular.",
+          "Led Agile SCRUM teams while defining software architecture, engineering standards, and scalable development practices.",
+          "Architected modular frameworks, reusable component libraries, and custom state management solutions (BLoC, Angular Signals, NgRx) to accelerate development across multiple projects.",
+          "Owned the end-to-end delivery of software products from concept to production by transforming business requirements into technical architecture, UX/UI designs, technical documentation, and production-ready implementations.",
+          "Designed project foundations from scratch, enabling teams to rapidly build new products while maintaining consistent engineering best practices.",
+          "Integrated APIs and third-party services while managing deployment, continuous maintenance, and mobile releases for the Apple App Store and Google Play Store.",
+          "Skills: Flutter, BLOC, Angular, NgRX, Signals, REST API, MVC, MVVM, Factory, Singleton, SOLID, Modular Architecture, TypeScript, Figma, Cross-Platform Development, Mobile Release Management, Technical Documentation."
+        ]
+      },
+      {
+        "title": "FullStack Software Engineer",
+        "company_name": "Acklen Avenue - Full Time remote",
+        "date": "April 2023 - October 2023",
+        "points": [
+          "Delivered full-stack applications with React.js, TypeScript, C#, and REST APIs for diverse scalable business solutions.",
+          "Collaborated in Agile teams using Kanban/XP methodologies, applying SOLID principles, MVC architecture, and clean coding practices.",
+          "Implemented CI/CD pipelines with GitLab and SonarCloud, enhancing code reliability and deployment speed.",
+          "Skills: Node.js, React.js, TypeScript, C#, TailwindCSS, REST API, MVC, Agile Methodologies, CI/CD, Code Quality."
+        ]
+      },
+      {
+        "title": "Front End Web/Mobile Developer & MKT Tech Support",
+        "company_name": "PAiC - Full Time remote",
+        "date": "October 2020 - February 2023",
+        "points": [
+          "Delivered tailored frontend solutions for web and mobile platforms for international clients in e-commerce, telecom, and other industries.",
+          "Led multidisciplinary teams using Agile SCRUM methodologies, improving collaboration and accelerating project delivery.",
+          "Optimized corporate websites for SEO and integrated Google Analytics, enhancing visibility, traffic tracking, and digital marketing effectiveness.",
+          "Skills: React.js, Next.js, Vue.js, TypeScript, React Native, Flutter, BLOC, TailwindCSS, REST API, SQL, Jira, Figma, Power BI, Google Analytics, WordPress, and MailChimp."
+        ]
+      },
+      {
+        "title": "Tech SEO Content Writer",
+        "company_name": "Revelo LATAM - Freelance",
+        "date": "November 2022 - December 2023",
+        "points": [
+          "Produced SEO-optimized technical content for beginner and advanced developers, enhancing visibility and engagement for engineering-focused platforms."
+        ]
+      },
+      {
+        "title": "Freelance Engineer & Entrepreneur",
+        "company_name": "SoAS - Freelance",
+        "date": "Jan 2018 - Present",
+        "points": [
+          "Founded and manage SoAS, delivering web and mobile solutions for local and international clients, including e-commerce platforms, digital wallets, real estate systems, and custom management tools.",
+          "Designed and implemented solutions across diverse tech stacks, integrating payment gateways, BaaS, and deploying applications on AWS, Heroku, Firebase, and GitHub for scalability and reliability.",
+          "Active in regional tech challenges to keep expertise and a competitive edge.",
+          "Directed operations as the former CEO of Café Pelao MSME, overseeing HR and aligning business goals with technical execution.",
+          "Skills: Node.js, Strapi, Nest.js, React.js, Next.js, TypeScript, React Native, Flutter, PostgreSQL, REST API, Figma, AWS, Heroku, Firebase, WordPress, and MailChimp."
+        ]
+      },
+      {
+        "title": "IT & Project Manager",
+        "company_name": "CAEH - Contract",
+        "date": "March 2019 - July 2019",
+        "points": [
+          "Implemented ISO 22301, ISO 9001, and ISO 20001.",
+          "Integrated and managed internal network projects and collegiate systems.",
+          "Skills: JavaScript, WordPress and Joomla."
+        ]
+      },
+      {
+        "title": "Computer Science and Robotics teacher",
+        "company_name": "Hosanna - Contract",
+        "date": "Jan 2020 - July 2020",
+        "points": [
+          "Leading teacher of Professional technical baccalaureate in Computer Science.",
+          "Implemented and managed LMS platform classes during the pandemic crisis.",
+          "Skills: EdModo, MS Office, PSeInt and C++."
+        ]
+      }
+    ]
+  },
+  "tech": {
+    "title": "Tech Stack",
+    "subtitle": "Tools I use daily in production.",
+    "matrix": "Matrix",
+    "list": "List",
+    "categories": {
+      "frontend": {
+        "title": "Frontend & Mobile",
+        "subtitle": "Interfaces, cross-platform apps & interactive experiences"
+      },
+      "backend": {
+        "title": "Backend & Data",
+        "subtitle": "APIs, databases, real-time sync & scalable services"
+      },
+      "design": {
+        "title": "Design & Platforms",
+        "subtitle": "Product design systems, prototyping & content platforms"
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Have a product idea, need a technical partner, or want to discuss a role? Send a note using the form or connect below.",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@company.com",
+    "message": "Message",
+    "messagePlaceholder": "What are you building?",
+    "send": "Send message",
+    "sending": "Sending...",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailRequired": "Please enter your email.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please enter your message."
+    },
+    "success": {
+      "title": "Message sent",
+      "body": "Thanks for reaching out. I'll reply as soon as possible.",
+      "close": "Close"
+    },
+    "error": {
+      "title": "Could not send",
+      "body": "Something went wrong sending your message. Please try again or reach out via LinkedIn.",
+      "close": "Close"
+    }
+  },
+  "footer": {
+    "role": "Digital Partner & Full-Stack Software Engineer"
+  }
+}

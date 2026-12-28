@@ -4,17 +4,50 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { styles } from "@/style";
 import { me } from "@/assets";
+import { useLanguage } from "@/context/LanguageContext";
 
-const links = [
-  { id: "projects", title: "Work" },
-  { id: "about", title: "About" },
-  { id: "work", title: "Experience" },
-  { id: "tech", title: "Stack" },
-  { id: "contact", title: "Contact" },
+const navItems = [
+  { id: "projects", key: "nav.work" },
+  { id: "about", key: "nav.about" },
+  { id: "work", key: "nav.experience" },
+  { id: "tech", key: "nav.stack" },
+  { id: "contact", key: "nav.contact" },
 ];
 
+const LanguageToggle = ({ lang, setLang, ariaLabel }) => (
+  <div
+    role="group"
+    aria-label={ariaLabel}
+    className="inline-flex items-center p-0.5 rounded-full bg-surface border border-white/[0.08]"
+  >
+    <button
+      type="button"
+      onClick={() => setLang("en")}
+      className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-colors ${
+        lang === "en"
+          ? "bg-gengar text-white"
+          : "text-secondary hover:text-white-100"
+      }`}
+    >
+      EN
+    </button>
+    <button
+      type="button"
+      onClick={() => setLang("es")}
+      className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-colors ${
+        lang === "es"
+          ? "bg-gengar text-white"
+          : "text-secondary hover:text-white-100"
+      }`}
+    >
+      ES
+    </button>
+  </div>
+);
+
 const Navbar = () => {
-  const [active, setActive] = useState("");
+  const { lang, setLang, t } = useLanguage();
+  const [activeId, setActiveId] = useState("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -22,7 +55,7 @@ const Navbar = () => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
       if (window.scrollY < 120) {
-        setActive("");
+        setActiveId("");
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -61,8 +94,7 @@ const Navbar = () => {
         }
 
         if (bestId) {
-          const matched = links.find((l) => l.id === bestId);
-          if (matched) setActive(matched.title);
+          setActiveId(bestId);
         }
       },
       {
@@ -72,7 +104,7 @@ const Navbar = () => {
     );
 
     const observed = [];
-    links.forEach(({ id }) => {
+    navItems.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) {
         observer.observe(el);
@@ -81,7 +113,7 @@ const Navbar = () => {
     });
 
     const retryTimer = setTimeout(() => {
-      links.forEach(({ id }) => {
+      navItems.forEach(({ id }) => {
         const el = document.getElementById(id);
         if (el && !observed.includes(el)) {
           observer.observe(el);
@@ -110,7 +142,7 @@ const Navbar = () => {
             to="/"
             className="flex items-center gap-3"
             onClick={() => {
-              setActive("");
+              setActiveId("");
               setToggle(false);
               window.scrollTo(0, 0);
             }}
@@ -125,33 +157,53 @@ const Navbar = () => {
             </span>
           </Link>
 
-          <ul className="hidden sm:flex items-center gap-7 list-none">
-            {links.map((nav) => (
-              <li key={nav.id}>
-                <a
-                  href={`#${nav.id}`}
-                  onClick={() => setActive(nav.title)}
-                  className={`text-[14px] transition-colors ${
-                    active === nav.title
-                      ? "text-white-100 font-medium"
-                      : "text-secondary hover:text-white-100"
-                  }`}
-                >
-                  {nav.title}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="hidden sm:flex items-center gap-7">
+            <ul className="flex items-center gap-7 list-none">
+              {navItems.map((nav) => (
+                <li key={nav.id}>
+                  <a
+                    href={`#${nav.id}`}
+                    onClick={() => setActiveId(nav.id)}
+                    className={`text-[14px] transition-colors ${
+                      activeId === nav.id
+                        ? "text-white-100 font-medium"
+                        : "text-secondary hover:text-white-100"
+                    }`}
+                  >
+                    {t(nav.key)}
+                  </a>
+                </li>
+              ))}
+            </ul>
 
-          <button
-            type="button"
-            onClick={() => setToggle((prev) => !prev)}
-            aria-label={toggle ? "Close menu" : "Open menu"}
-            aria-expanded={toggle}
-            className="sm:hidden w-9 h-9 rounded-full bg-surface/90 border border-white/10 flex items-center justify-center text-white-100 hover:border-gengar-soft/40 transition-colors"
-          >
-            {toggle ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+            <LanguageToggle
+              lang={lang}
+              setLang={setLang}
+              ariaLabel={t("nav.language")}
+            />
+          </div>
+
+          <div className="sm:hidden flex items-center gap-2.5">
+            <LanguageToggle
+              lang={lang}
+              setLang={setLang}
+              ariaLabel={t("nav.language")}
+            />
+
+            <button
+              type="button"
+              onClick={() => setToggle((prev) => !prev)}
+              aria-label={toggle ? t("nav.closeMenu") : t("nav.openMenu")}
+              aria-expanded={toggle}
+              className="w-9 h-9 rounded-full bg-surface/90 border border-white/10 flex items-center justify-center text-white-100 hover:border-gengar-soft/40 transition-colors"
+            >
+              {toggle ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -175,15 +227,15 @@ const Navbar = () => {
               className="sm:hidden fixed top-[72px] inset-x-4 z-40 rounded-2xl bg-surface/95 backdrop-blur-2xl border border-white/[0.1] shadow-2xl p-2"
             >
               <ul className="list-none flex flex-col divide-y divide-white/[0.06]">
-                {links.map((nav) => {
-                  const isActive = active === nav.title;
+                {navItems.map((nav) => {
+                  const isActive = activeId === nav.id;
                   return (
                     <li key={nav.id}>
                       <a
                         href={`#${nav.id}`}
                         onClick={() => {
                           setToggle(false);
-                          setActive(nav.title);
+                          setActiveId(nav.id);
                         }}
                         className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-[15px] transition-colors ${
                           isActive
@@ -195,7 +247,7 @@ const Navbar = () => {
                           {isActive && (
                             <span className="w-1.5 h-1.5 rounded-full bg-gengar-soft" />
                           )}
-                          {nav.title}
+                          {t(nav.key)}
                         </span>
                         <ChevronRight
                           className={`w-4 h-4 ${
