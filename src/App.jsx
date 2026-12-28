@@ -1,6 +1,6 @@
 import { BrowserRouter } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
-import { Navbar, Hero, JSONLD } from "@/components";
+import { Navbar, Hero } from "@/components";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { useLanguage } from "@/context/LanguageContext";
 import "@/performance-monitor.js";
@@ -42,7 +42,6 @@ const App = () => {
     <HelmetProvider>
       <BrowserRouter>
         <div className="relative z-0 bg-primary min-h-screen text-white-100">
-          <JSONLD />
           <Helmet>
             <title>{t("meta.title")}</title>
             <meta name="description" content={t("meta.description")} />

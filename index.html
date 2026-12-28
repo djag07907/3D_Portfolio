@@ -11,6 +11,7 @@
     <!-- Favicon section -->
     <link rel="icon" type="image/jpeg" href="/og-image.jpg" />
     <link rel="canonical" href="https://danielalvarez-dev.com/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs summary" />
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
 
@@ -37,6 +38,88 @@
     <meta name="twitter:description"
       content="Helping businesses build and scale digital products with Flutter, React Native, Next.js, Node.js, and modern cloud platforms." />
     <meta name="twitter:image" content="https://danielalvarez-dev.com/og-image.jpg" />
+
+    <!-- Static JSON-LD structured data for search engines and AI agents -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://danielalvarez-dev.com/#person",
+            "name": "Daniel Alvarez",
+            "jobTitle": "Digital Partner & Full Stack Software Engineer",
+            "url": "https://danielalvarez-dev.com/",
+            "sameAs": [
+              "https://www.linkedin.com/in/djag-dev",
+              "https://github.com/djag07907"
+            ],
+            "worksFor": {
+              "@id": "https://danielalvarez-dev.com/#organization"
+            },
+            "description": "Digital Partner & Full Stack Software Engineer with over five years of experience building web and mobile software products.",
+            "knowsAbout": [
+              "Software Engineering",
+              "Web Development",
+              "Mobile Development",
+              "UX/UI Design",
+              "React.js",
+              "Next.js",
+              "Angular",
+              "TypeScript",
+              "Flutter",
+              "React Native",
+              "Kotlin",
+              "Node.js",
+              "Nest.js",
+              "Firebase",
+              "Supabase",
+              "Strapi",
+              "PostgreSQL",
+              "C#",
+              "Figma"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://danielalvarez-dev.com/#organization",
+            "name": "SoAS — Son of Alva Solutions",
+            "url": "https://danielalvarez-dev.com/",
+            "founder": {
+              "@id": "https://danielalvarez-dev.com/#person"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/djag-dev",
+              "https://github.com/djag07907"
+            ],
+            "description": "Digital product engineering studio specializing in web applications, cross-platform mobile apps, UX/UI systems, and software consultancy."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://danielalvarez-dev.com/#website",
+            "url": "https://danielalvarez-dev.com/",
+            "name": "Daniel Alvarez Portfolio",
+            "inLanguage": ["en", "es"],
+            "publisher": {
+              "@id": "https://danielalvarez-dev.com/#person"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://danielalvarez-dev.com/#webpage",
+            "url": "https://danielalvarez-dev.com/",
+            "name": "Daniel Alvarez | Digital Partner & Full Stack Software Engineer",
+            "description": "Portfolio of Daniel Alvarez, a Digital Partner & Full Stack Software Engineer helping businesses build & scale digital products.",
+            "isPartOf": {
+              "@id": "https://danielalvarez-dev.com/#website"
+            },
+            "about": {
+              "@id": "https://danielalvarez-dev.com/#person"
+            }
+          }
+        ]
+      }
+    </script>
 
     <!-- Critical CSS inlined for better LCP -->
     <style>
@@ -123,7 +206,20 @@
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>Daniel Alvarez — Full-Stack Software Engineer &amp; Digital Partner</h1>
+        <p>I build web and mobile software for startups and growing businesses—from early product design and
+          architecture to production launch.</p>
+        <nav aria-label="Primary">
+          <a href="#projects">Work</a>
+          <a href="#about">About</a>
+          <a href="#work">Experience</a>
+          <a href="#tech">Stack</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 

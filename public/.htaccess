@@ -5,6 +5,13 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.danielalvarez-dev\.com$ [NC]
 RewriteRule ^(.*)$ https://danielalvarez-dev.com/$1 [R=301,L]
 
+# Advertise llms.txt via RFC 8288 Link header
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html)?$">
+    Header always append Link "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\""
+  </FilesMatch>
+</IfModule>
+
 # SPA fallback (let real files/dirs through)
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

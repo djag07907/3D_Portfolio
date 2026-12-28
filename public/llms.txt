@@ -1,0 +1,42 @@
+# Daniel Alvarez — Digital Partner & Full-Stack Software Engineer
+
+> Full-Stack Software Engineer & Digital Partner building web and mobile software for startups and growing businesses—from early product design and architecture to production launch.
+
+## About
+
+Most businesses don't need more software—they need the right software. With 5+ years of professional experience across startups, agencies, and product teams, Daniel Alvarez bridges technical execution and business goals through web applications, cross-platform mobile apps, UX/UI systems, and pragmatic software consultancy.
+
+- Website: https://danielalvarez-dev.com/
+- LinkedIn: https://www.linkedin.com/in/djag-dev
+- GitHub: https://github.com/djag07907
+- Languages: English, Spanish
+
+## Core Services
+
+- **Web Applications:** React, Next.js, Angular, Node.js, and Nest.js built for speed and scale.
+- **Mobile Apps:** Cross-platform iOS and Android products with Flutter and React Native.
+- **UX/UI & Product Design:** Clean interfaces, Figma design systems, and thoughtful user flows.
+- **Software Consultancy:** Pre-code discovery, architecture reviews, and pragmatic product scoping.
+
+## Core Tech Stack
+
+- **Frontend & Mobile:** React.js, TypeScript, Next.js, Angular, Flutter, React Native, Kotlin
+- **Backend & Data:** Node.js, Nest.js, Firebase, Supabase, Strapi, C#, PostgreSQL
+- **Design & Platforms:** Figma, WordPress
+
+## Selected Work
+
+- [Vaeltryx Business Platform](https://vaeltryx.vercel.app/#/portal): Flutter web platform with a Supabase backend streamlining software projects, client licenses, and automated PDF invoicing.
+- [BUSCASA](https://buscasa.net/): Full-stack real estate ecosystem—Flutter mobile app (iOS & Android), Next.js website, Angular backoffice, and Node.js backend with a Cybersource payment microservice.
+- [MASARI](https://www.masari-app.com/): Enterprise fintech ecosystem—React Native app (iOS & Android), Ruby backend, and Ruby backoffice with Cybersource payments integrated.
+- [Pecunia - Personal Finance Manager](https://pecunia.danielalvarez-dev.com/): Flutter web finance platform backed by Firebase for budgeting, multi-currency tracking, and visual analytics.
+- [Nova Aetherium](https://nova-aetherium.danielalvarez-dev.com/): Next.js web platform, Next.js backoffice, and Firebase backend for academic competitions and tech fairs with real-time scoring.
+- [CODENAME: MUSHU-23](https://sonofalvasolutions.com/): Full-stack pet care platform—Flutter mobile app (iOS & Android), Next.js backoffice, and Supabase backend.
+
+## Sections
+
+- [Selected Work](https://danielalvarez-dev.com/#projects)
+- [About](https://danielalvarez-dev.com/#about)
+- [Experience](https://danielalvarez-dev.com/#work)
+- [Tech Stack](https://danielalvarez-dev.com/#tech)
+- [Contact](https://danielalvarez-dev.com/#contact)
